@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gesfinco.cl - Gestión Financiera y Contable</title>
+    <meta name="description" content="Gesfinco - Gestión Financiera y Contable Ltda. Asesoría contable, tributaria, financiera y laboral en Valparaíso, Chile. Más de 30 años de experiencia.">
+    <meta name="keywords" content="contabilidad Valparaíso, asesoría tributaria Chile, gestión financiera, auditoría, liquidaciones de sueldo, declaración renta, Gesfinco">
+    <meta name="author" content="Gesfinco - Gestión Financiera y Contable Ltda.">
+    <meta property="og:title" content="Gesfinco.cl - Gestión Financiera y Contable">
+    <meta property="og:description" content="Más de 30 años de experiencia en contabilidad, asesoría tributaria, auditoría y servicios laborales en Valparaíso, Chile.">
+    <meta property="og:type" content="website">
+
+    <script>
+        (function () {
+            try {
+                var s = localStorage.getItem('gesfinco-theme');
+                var t = (s === 'dark' || s === 'light') ? s : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-bs-theme', t);
+            } catch(e) {
+                document.documentElement.setAttribute('data-bs-theme', 'light');
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- WhatsApp flotante -->
+    <a class="whatsapp-float"
+       href="https://wa.me/56998643970?text=Hola%20Gesfinco%2C%20quiero%20solicitar%20asesor%C3%ADa."
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top site-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <img src="assets/logo-gesfinco.jpg" alt="Logo Gesfinco" height="40" class="navbar-logo">
+                <span>GESFINCO</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarPrincipal"
+                    aria-controls="navbarPrincipal"
+                    aria-expanded="false"
+                    aria-label="Abrir navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarPrincipal">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+
+                <div class="nav-actions ms-lg-3">
+                    <button class="theme-toggle" type="button" id="themeToggle" aria-label="Cambiar a modo oscuro">
+                        <i class="bi bi-moon-stars" id="themeIcon"></i>
+                        <span id="themeLabel">Oscuro</span>
+                    </button>
+                    <a href="contacto.html" class="btn btn-brand">Solicitar asesoría</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <header class="hero-section">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-7">
+                    <span class="section-kicker">Valparaíso, Chile — desde 2005</span>
+                    <h1 class="hero-title">Gestión Financiera y Contable con más de 30 años de experiencia</h1>
+                    <p class="hero-copy">
+                        Somos una empresa nacida en Valparaíso especializada en contabilidad, asesoría tributaria, auditoría, servicios laborales y planificación financiera. Acompañamos a cada cliente con profesionalismo, transparencia y asesoría permanente.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="servicios.html" class="btn btn-brand btn-lg">Ver servicios</a>
+                        <a href="contacto.html" class="btn btn-soft btn-lg">Hablar con un asesor</a>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="hero-img-wrap">
+                        <img src="assets/hero-finanzas.jpg"
+                             alt="Asesor financiero Gesfinco revisando reportes con cliente"
+                             loading="eager">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- PILARES -->
+    <section class="section-block section-muted">
+        <div class="container">
+            <div class="row g-3">
+                <div class="col-6 col-md-3">
+                    <div class="pillar-card">
+                        <i class="bi bi-award"></i>
+                        <strong>+30 años</strong>
+                        <span>de experiencia profesional</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="pillar-card">
+                        <i class="bi bi-people"></i>
+                        <strong>Equipo calificado</strong>
+                        <span>comprometido con cada cliente</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="pillar-card">
+                        <i class="bi bi-headset"></i>
+                        <strong>Asesoría 24 hrs</strong>
+                        <span>disponible para consultas</span>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3">
+                    <div class="pillar-card">
+                        <i class="bi bi-shield-check"></i>
+                        <strong>Confianza</strong>
+                        <span>transparencia en cada proceso</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICIOS -->
+    <section class="section-block">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-kicker">Servicios principales</span>
+                <h2>8 áreas de servicio para la gestión completa de tu empresa</h2>
+                <p>Desde la contabilidad diaria hasta la planificación financiera, auditoría y capacitación. Un acompañamiento integral y permanente.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-xl-4">
+                    <article class="service-card">
+                        <div class="icon-box"><i class="bi bi-journal-text"></i></div>
+                        <h3>Contabilidad General</h3>
+                        <p>Registro contable, estados de resultados, balance general, conciliación bancaria y organización del circuito de registros bajo normas NIIF.</p>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <article class="service-card">
+                        <div class="icon-box"><i class="bi bi-file-earmark-check"></i></div>
+                        <h3>Área Tributaria</h3>
+                        <p>Declaración anual de renta, IVA mensual, declaraciones juradas, optimización tributaria, recuperación de IVA y facturación electrónica.</p>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <article class="service-card">
+                        <div class="icon-box"><i class="bi bi-search"></i></div>
+                        <h3>Auditoría</h3>
+                        <p>Auditorías de control interno, de procesos, contables, tributarias y de procedimientos para mantener la gestión bajo control permanente.</p>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <article class="service-card">
+                        <div class="icon-box"><i class="bi bi-person-badge"></i></div>
+                        <h3>Servicios Laborales</h3>
+                        <p>Contratos, finiquitos, liquidaciones de sueldo, pago de imposiciones, cálculo de horas extras, bonos y manejo de rol privado.</p>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <article class="service-card">
+                        <div class="icon-box"><i class="bi bi-bar-chart-line"></i></div>
+                        <h3>Área Finanzas</h3>
+                        <p>Presupuestos de inversión, flujos de caja, planificación financiera y reportes periódicos de corto, mediano y largo plazo.</p>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <article class="service-card">
+                        <div class="icon-box"><i class="bi bi-building"></i></div>
+                        <h3>Soluciones Administrativas</h3>
+                        <p>Constitución de sociedades, diseño de circuitos de información e implementación de facturación electrónica ante el SII.</p>
+                    </article>
+                </div>
+            </div>
+
+            <div class="text-center mt-4">
+                <a href="servicios.html" class="btn btn-brand btn-lg">Ver todos los servicios</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- NOSOTROS PREVIEW -->
+    <section class="section-block section-muted">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <img src="assets/equipo-gesfinco.jpg"
+                         alt="Equipo de asesores Gesfinco"
+                         class="img-fluid rounded-4 shadow-sm"
+                         loading="lazy">
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="content-card">
+                        <span class="section-kicker">Nosotros</span>
+                        <h2>Una empresa con raíces en Valparaíso y visión de largo plazo</h2>
+                        <p>
+                            Gesfinco nació en 2005 con el propósito de ofrecer servicios contables, tributarios y financieros de alta calidad. Nuestro socio principal, <strong>Luis A. González Leiva</strong> — Contador Auditor, Diplomado en Gestión Financiera, NIIF y Tributaria — lidera un equipo comprometido con la transparencia y la confianza.
+                        </p>
+                        <p class="mb-0">
+                            Creemos que el servicio profesional, la permanente asesoría y la capacitación a los clientes son la llave de transparencia y confianza en nuestro trabajo.
+                        </p>
+                        <div class="mt-4">
+                            <a href="nosotros.html" class="btn btn-brand">Conocer más</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- STATS -->
+    <section class="section-block">
+        <div class="container">
+            <div class="stats-grid-4">
+                <div class="stat-card">
+                    <i class="bi bi-calendar-check"></i>
+                    <strong>Fundada en 2005</strong>
+                    <span>Más de 20 años acompañando empresas en Chile.</span>
+                </div>
+                <div class="stat-card">
+                    <i class="bi bi-geo-alt"></i>
+                    <strong>Valparaíso, Chile</strong>
+                    <span>Atención local con cobertura nacional.</span>
+                </div>
+                <div class="stat-card">
+                    <i class="bi bi-mortarboard"></i>
+                    <strong>Docencia universitaria</strong>
+                    <span>CFT UV, IP La Araucana, U. de Los Lagos.</span>
+                </div>
+                <div class="stat-card">
+                    <i class="bi bi-telephone-outbound"></i>
+                    <strong>Asesoría 24 horas</strong>
+                    <span>Consultas atendidas con oportunidad y criterio.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-block section-muted">
+        <div class="container">
+            <div class="cta-panel">
+                <div>
+                    <span class="section-kicker">¿Tienes una consulta?</span>
+                    <h2>Conversemos sobre la realidad de tu empresa</h2>
+                    <p>Podemos ayudarte a ordenar tu operación contable, tributaria y financiera con una propuesta seria y realista.</p>
+                </div>
+                <div class="cta-btns">
+                    <a href="contacto.html" class="btn btn-brand btn-lg">Solicitar contacto</a>
+                    <a href="https://wa.me/56998643970?text=Hola%20Gesfinco%2C%20quiero%20solicitar%20asesor%C3%ADa."
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn btn-whatsapp btn-lg">
+                        <i class="bi bi-whatsapp me-2"></i>WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <img src="assets/logo-gesfinco.jpg" alt="Logo Gesfinco" height="52">
+                    <p class="footer-tagline">Gestión Financiera y Contable Ltda.<br>Valparaíso, Chile — desde 2005.</p>
+                </div>
+
+                <div class="footer-links">
+                    <strong>Navegación</strong>
+                    <a href="index.html">Inicio</a>
+                    <a href="servicios.html">Servicios</a>
+                    <a href="nosotros.html">Nosotros</a>
+                    <a href="contacto.html">Contacto</a>
+                </div>
+
+                <div class="footer-links">
+                    <strong>Contacto</strong>
+                    <a href="tel:+56998643970">+56 9 9864 3970</a>
+                    <a href="mailto:gestioncontable.LG@gmail.com">gestioncontable.LG@gmail.com</a>
+                    <span>Valparaíso, Chile</span>
+                    <span>Lunes a Viernes 09:00 – 18:00</span>
+                </div>
+
+                <div class="footer-links">
+                    <strong>Redes sociales</strong>
+                    <a href="https://web.facebook.com/gesfinco/" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-facebook me-2"></i>Facebook
+                    </a>
+                    <a href="https://www.instagram.com/gesfinco/" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-instagram me-2"></i>Instagram
+                    </a>
+                    <a href="https://wa.me/56998643970" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-whatsapp me-2"></i>WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-row">
+                <p class="mb-0">&copy; <span id="current-year"></span> Gesfinco.cl — Todos los derechos reservados.</p>
+                <div class="footer-social">
+                    <a href="https://web.facebook.com/gesfinco/" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                        <i class="bi bi-facebook"></i>
+                    </a>
+                    <a href="https://www.instagram.com/gesfinco/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                        <i class="bi bi-instagram"></i>
+                    </a>
+                    <a href="https://wa.me/56998643970" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp">
+                        <i class="bi bi-whatsapp"></i>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        var ys = document.getElementById('current-year');
+        if (ys) ys.textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nosotros - Gesfinco.cl</title>
+    <meta name="description" content="Conoce la historia, el equipo y los valores de Gesfinco — Gestión Financiera y Contable Ltda., nacida en Valparaíso en 2005 con más de 30 años de experiencia.">
+    <meta name="keywords" content="Gesfinco nosotros, Luis González Leiva, contador auditor Valparaíso, asesoría contable Chile">
+    <meta name="author" content="Gesfinco - Gestión Financiera y Contable Ltda.">
+
+    <script>
+        (function () {
+            try {
+                var s = localStorage.getItem('gesfinco-theme');
+                var t = (s === 'dark' || s === 'light') ? s : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-bs-theme', t);
+            } catch(e) {
+                document.documentElement.setAttribute('data-bs-theme', 'light');
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- WhatsApp flotante -->
+    <a class="whatsapp-float"
+       href="https://wa.me/56998643970?text=Hola%20Gesfinco%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n."
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top site-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <img src="assets/logo-gesfinco.jpg" alt="Logo Gesfinco" height="40" class="navbar-logo">
+                <span>GESFINCO</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarPrincipal"
+                    aria-controls="navbarPrincipal"
+                    aria-expanded="false"
+                    aria-label="Abrir navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarPrincipal">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+
+                <div class="nav-actions ms-lg-3">
+                    <button class="theme-toggle" type="button" id="themeToggle" aria-label="Cambiar a modo oscuro">
+                        <i class="bi bi-moon-stars" id="themeIcon"></i>
+                        <span id="themeLabel">Oscuro</span>
+                    </button>
+                    <a href="contacto.html" class="btn btn-brand">Solicitar asesoría</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+        <div class="container">
+            <span class="section-kicker">Nosotros</span>
+            <h1>Más de 30 años de experiencia al servicio de tu empresa</h1>
+            <p>Nacimos en Valparaíso en 2005 con el propósito de entregar servicios contables, tributarios y financieros con profesionalismo real, asesoría permanente y total transparencia.</p>
+        </div>
+    </header>
+
+    <!-- HISTORIA + FOTO EMPRESA -->
+    <section class="section-block">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <div class="nosotros-img-wrap">
+                        <img src="assets/nosotros-bg.jpg"
+                             alt="Oficina Gesfinco Valparaíso"
+                             loading="eager">
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="content-card">
+                        <span class="section-kicker">Nuestra historia</span>
+                        <h2>Una empresa consolidada con bases sólidas desde 2005</h2>
+                        <p>
+                            Gestión Financiera y Contable Ltda. nace en Valparaíso en el año 2005, con el objetivo de dar servicios profesionales en contabilidad, asesorías laborales, tributarias y administrativas.
+                        </p>
+                        <p class="mb-0">
+                            Hoy, ya consolidados en el tiempo, creemos firmemente que el servicio profesional, la permanente asesoría y la capacitación a los clientes son la llave de transparencia y confianza en nuestro trabajo.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- PERFIL SOCIO PRINCIPAL -->
+    <section class="section-block section-muted">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 order-lg-2">
+                    <div class="nosotros-img-wrap">
+                        <img src="assets/equipo-gesfinco.jpg"
+                             alt="Luis A. González Leiva — Contador Auditor, Gesfinco"
+                             loading="lazy">
+                    </div>
+                </div>
+
+                <div class="col-lg-6 order-lg-1">
+                    <span class="section-kicker">Socio principal</span>
+                    <h2>Luis A. González Leiva</h2>
+
+                    <!-- Títulos académicos -->
+                    <div class="perfil-titulos mb-4">
+                        <span class="perfil-badge"><i class="bi bi-mortarboard-fill"></i> Contador General</span>
+                        <span class="perfil-badge"><i class="bi bi-mortarboard-fill"></i> Contador Auditor</span>
+                        <span class="perfil-badge"><i class="bi bi-patch-check-fill"></i> Diplomado en Gestión Financiera y Contable</span>
+                        <span class="perfil-badge"><i class="bi bi-patch-check-fill"></i> Diplomado en Normas Internacionales NIIF</span>
+                        <span class="perfil-badge"><i class="bi bi-patch-check-fill"></i> Diplomado en Gestión Tributaria</span>
+                    </div>
+
+                    <p>
+                        Con más de 30 años de experiencia profesional, Luis González ha desarrollado su carrera en sectores como agencias navieras, inmobiliarias y constructoras, sector comercial industrial, exportadoras, plantas procesadoras, auditorías gubernamentales y auditorías de gestión.
+                    </p>
+
+                    <!-- Docencia -->
+                    <div class="info-panel mt-3">
+                        <span class="panel-kicker">Docencia universitaria</span>
+                        <ul class="feature-list mt-2">
+                            <li>
+                                <i class="bi bi-building"></i>
+                                <span>Profesor en <strong>CFT Universidad de Valparaíso</strong></span>
+                            </li>
+                            <li>
+                                <i class="bi bi-building"></i>
+                                <span>Profesor en <strong>Instituto Profesional La Araucana</strong></span>
+                            </li>
+                            <li>
+                                <i class="bi bi-building"></i>
+                                <span>Profesor en <strong>Instituto Profesional y Universidad de Los Lagos</strong></span>
+                            </li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VISIÓN + PRINCIPIOS -->
+    <section class="section-block">
+        <div class="container">
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-6">
+                    <div class="content-card h-100">
+                        <span class="section-kicker">Nuestra visión</span>
+                        <h2>Más que cumplir, ayudar a entender y controlar</h2>
+                        <p>
+                            Buscamos que cada cliente cuente con información confiable, procesos ordenados y acompañamiento profesional real para avanzar con mayor seguridad en cada etapa de su negocio.
+                        </p>
+                        <p class="mb-0">
+                            La confianza se construye con criterio técnico, comunicación clara y consistencia en el trabajo diario. No somos solo un proveedor de servicios: somos el respaldo contable y financiero de tu empresa.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-6">
+                    <div class="info-panel h-100">
+                        <span class="panel-kicker">Principios</span>
+                        <h2>Forma de trabajo</h2>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check2-circle"></i><span>Seriedad y cumplimiento en cada compromiso.</span></li>
+                            <li><i class="bi bi-check2-circle"></i><span>Claridad para explicar cada proceso al cliente.</span></li>
+                            <li><i class="bi bi-check2-circle"></i><span>Atención responsable, puntual y personalizada.</span></li>
+                            <li><i class="bi bi-check2-circle"></i><span>Enfoque práctico, realista y orientado a resultados.</span></li>
+                            <li><i class="bi bi-check2-circle"></i><span>Disponibilidad de asesoría 24 horas para consultas.</span></li>
+                            <li><i class="bi bi-check2-circle"></i><span>Capacitación permanente al equipo y a los clientes.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- VALORES -->
+    <section class="section-block section-muted">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-kicker">Valores</span>
+                <h2>La forma de trabajar también importa</h2>
+                <p>Nuestro servicio transmite confianza desde el primer contacto hasta la entrega final de cada resultado.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-md-6 col-xl-4">
+                    <article class="service-card no-img">
+                        <div class="icon-box"><i class="bi bi-shield-check"></i></div>
+                        <h3>Confianza</h3>
+                        <p>Tratamos la información de cada cliente con criterio profesional, reserva y consistencia en el tiempo.</p>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <article class="service-card no-img">
+                        <div class="icon-box"><i class="bi bi-lightbulb"></i></div>
+                        <h3>Claridad</h3>
+                        <p>Explicamos lo importante con lenguaje simple, directo y útil. Sin tecnicismos innecesarios.</p>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <article class="service-card no-img">
+                        <div class="icon-box"><i class="bi bi-arrow-repeat"></i></div>
+                        <h3>Mejora continua</h3>
+                        <p>Revisamos procesos y proponemos ajustes para trabajar con más orden, control y eficiencia.</p>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <article class="service-card no-img">
+                        <div class="icon-box"><i class="bi bi-person-check"></i></div>
+                        <h3>Responsabilidad</h3>
+                        <p>Cumplimos los plazos y compromisos adquiridos, asumiendo con seriedad cada encargo.</p>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <article class="service-card no-img">
+                        <div class="icon-box"><i class="bi bi-graph-up-arrow"></i></div>
+                        <h3>Orientación al cliente</h3>
+                        <p>Buscamos que cada empresa entienda mejor su información y tome decisiones con más control y datos.</p>
+                    </article>
+                </div>
+
+                <div class="col-md-6 col-xl-4">
+                    <article class="service-card no-img">
+                        <div class="icon-box"><i class="bi bi-book"></i></div>
+                        <h3>Formación permanente</h3>
+                        <p>Actualizamos continuamente nuestro conocimiento en normativas, NIIF, tributación y gestión financiera.</p>
+                    </article>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- EXPERIENCIA SECTORIAL -->
+    <section class="section-block">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-kicker">Experiencia sectorial</span>
+                <h2>Hemos trabajado con empresas de múltiples industrias</h2>
+                <p>Nuestra trayectoria nos permite adaptarnos rápidamente a la realidad de cada tipo de negocio.</p>
+            </div>
+
+            <div class="stats-grid-4">
+                <div class="stat-card">
+                    <i class="bi bi-ship"></i>
+                    <strong>Agencias Navieras</strong>
+                    <span>Operaciones portuarias y logística internacional.</span>
+                </div>
+                <div class="stat-card">
+                    <i class="bi bi-building"></i>
+                    <strong>Inmobiliarias y Constructoras</strong>
+                    <span>Gestión de proyectos e inversiones inmobiliarias.</span>
+                </div>
+                <div class="stat-card">
+                    <i class="bi bi-shop"></i>
+                    <strong>Sector Comercial e Industrial</strong>
+                    <span>Empresas de retail, distribución y manufactura.</span>
+                </div>
+                <div class="stat-card">
+                    <i class="bi bi-box-seam"></i>
+                    <strong>Exportadoras y Plantas</strong>
+                    <span>Procesadoras de alimentos y exportación agrícola.</span>
+                </div>
+                <div class="stat-card">
+                    <i class="bi bi-search"></i>
+                    <strong>Auditorías Gubernamentales</strong>
+                    <span>Control y gestión en organismos públicos.</span>
+                </div>
+                <div class="stat-card">
+                    <i class="bi bi-bar-chart-steps"></i>
+                    <strong>Auditorías de Gestión</strong>
+                    <span>Evaluación de procesos y control interno en empresas.</span>
+                </div>
+                <div class="stat-card">
+                    <i class="bi bi-mortarboard"></i>
+                    <strong>Docencia Universitaria</strong>
+                    <span>CFT UV, IP La Araucana, U. de Los Lagos.</span>
+                </div>
+                <div class="stat-card">
+                    <i class="bi bi-calendar-check"></i>
+                    <strong>Desde 2005</strong>
+                    <span>Más de 20 años consolidados en Valparaíso.</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-block section-muted">
+        <div class="container">
+            <div class="cta-panel">
+                <div>
+                    <span class="section-kicker">Conversemos</span>
+                    <h2>Estamos disponibles para evaluar tu necesidad</h2>
+                    <p>Cuéntanos en qué etapa está tu empresa y definimos el mejor punto de partida juntos.</p>
+                </div>
+                <div class="cta-btns">
+                    <a href="contacto.html" class="btn btn-brand btn-lg">Solicitar contacto</a>
+                    <a href="https://wa.me/56998643970?text=Hola%20Gesfinco%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n."
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn btn-whatsapp btn-lg">
+                        <i class="bi bi-whatsapp me-2"></i>WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <img src="assets/logo-gesfinco.jpg" alt="Logo Gesfinco" height="52">
+                    <p class="footer-tagline">Gestión Financiera y Contable Ltda.<br>Valparaíso, Chile — desde 2005.</p>
+                </div>
+
+                <div class="footer-links">
+                    <strong>Navegación</strong>
+                    <a href="index.html">Inicio</a>
+                    <a href="servicios.html">Servicios</a>
+                    <a href="nosotros.html">Nosotros</a>
+                    <a href="contacto.html">Contacto</a>
+                </div>
+
+                <div class="footer-links">
+                    <strong>Contacto</strong>
+                    <a href="tel:+56998643970">+56 9 9864 3970</a>
+                    <a href="mailto:gestioncontable.LG@gmail.com">gestioncontable.LG@gmail.com</a>
+                    <span>Valparaíso, Chile</span>
+                    <span>Lunes a Viernes 09:00 – 18:00</span>
+                </div>
+
+                <div class="footer-links">
+                    <strong>Redes sociales</strong>
+                    <a href="https://web.facebook.com/gesfinco/" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-facebook me-2"></i>Facebook
+                    </a>
+                    <a href="https://www.instagram.com/gesfinco/" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-instagram me-2"></i>Instagram
+                    </a>
+                    <a href="https://wa.me/56998643970" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-whatsapp me-2"></i>WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-row">
+                <p class="mb-0">&copy; <span id="current-year"></span> Gesfinco.cl — Todos los derechos reservados.</p>
+                <div class="footer-social">
+                    <a href="https://web.facebook.com/gesfinco/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.instagram.com/gesfinco/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://wa.me/56998643970" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        var ys = document.getElementById('current-year');
+        if (ys) ys.textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+# ── Gesfinco.cl — cPanel / NIC.cl ──────────────────────────
+
+# Forzar HTTPS
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+
+# Redirigir www → sin www (o al revés, elige uno)
+RewriteCond %{HTTP_HOST} ^www\.gesfinco\.cl$ [NC]
+RewriteRule ^(.*)$ https://gesfinco.cl/$1 [L,R=301]
+
+# Quitar .html de la URL (URLs limpias)
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^([^\.]+)$ $1.html [NC,L]
+
+# Bloquear acceso directo a contacto.php desde navegador
+RewriteCond %{HTTP_X_REQUESTED_WITH} !XMLHttpRequest
+RewriteCond %{REQUEST_URI} ^/contacto\.php$ [NC]
+RewriteRule ^ /contacto [R=302,L]
+
+# Seguridad: bloquear archivos sensibles
+<FilesMatch "\.(env|log|sql|sh|bak|config)$">
+    Order allow,deny
+    Deny from all
+</FilesMatch>
+
+# Cache de assets estáticos
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css             "access plus 1 month"
+    ExpiresByType application/javascript "access plus 1 month"
+    ExpiresByType image/jpeg           "access plus 3 months"
+    ExpiresByType image/jpg            "access plus 3 months"
+    ExpiresByType image/png            "access plus 3 months"
+    ExpiresByType image/webp           "access plus 3 months"
+    ExpiresByType image/svg+xml        "access plus 3 months"
+    ExpiresByType font/woff2           "access plus 6 months"
+</IfModule>
+
+# Compresión GZIP
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css application/javascript text/plain
+</IfModule>
+
+# Cabeceras de seguridad
+<IfModule mod_headers.c>
+    Header always set X-Content-Type-Options "nosniff"
+    Header always set X-Frame-Options "SAMEORIGIN"
+    Header always set X-XSS-Protection "1; mode=block"
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+</IfModule>
+
+# Página de error personalizada
+ErrorDocument 404 /404.html

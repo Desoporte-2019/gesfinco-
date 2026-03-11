@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Gesfinco.cl</title>
+    <meta name="description" content="Contacto para asesoría contable, financiera y tributaria en Chile.">
+    <meta name="keywords" content="contacto Gesfinco, contabilidad, asesoría financiera, Chile">
+    <meta name="author" content="Gesfinco">
+
+    <script>
+        (function () {
+            const savedTheme = localStorage.getItem('gesfinco-theme');
+            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            document.documentElement.setAttribute('data-bs-theme', savedTheme || systemTheme);
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg sticky-top site-navbar">
+        <div class="container">
+            <a class="navbar-brand" href="index.html">GESFINCO</a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPrincipal" aria-controls="navbarPrincipal" aria-expanded="false" aria-label="Abrir navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarPrincipal">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="contacto.html">Contacto</a></li>
+                </ul>
+
+                <div class="nav-actions ms-lg-3">
+                    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Cambiar tema">
+                        <i class="bi bi-moon-stars" data-theme-icon></i>
+                        <span data-theme-label>Oscuro</span>
+                    </button>
+                    <a href="contacto.html" class="btn btn-brand">Solicitar asesoría</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <header class="page-header">
+        <div class="container">
+            <span class="section-kicker">Contacto</span>
+            <h1>Cuéntanos tu necesidad y te responderemos a la brevedad</h1>
+            <p>Podemos orientar tu consulta y proponerte un servicio acorde al tamaño y realidad de tu operación.</p>
+        </div>
+    </header>
+
+    <section class="section-block">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-7">
+                    <div class="content-card">
+                        <h2 class="mb-4">Formulario de contacto</h2>
+
+                        <div id="formMessage"></div>
+
+                        <form action="contacto.php" method="POST" class="needs-validation" novalidate>
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="nombre" class="form-label">Nombre</label>
+                                    <input type="text" class="form-control" id="nombre" name="nombre" required>
+                                    <div class="invalid-feedback">Ingresa tu nombre.</div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="empresa" class="form-label">Empresa</label>
+                                    <input type="text" class="form-control" id="empresa" name="empresa">
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="email" class="form-label">Correo electrónico</label>
+                                    <input type="email" class="form-control" id="email" name="email" required>
+                                    <div class="invalid-feedback">Ingresa un correo válido.</div>
+                                </div>
+
+                                <div class="col-md-6">
+                                    <label for="telefono" class="form-label">Teléfono</label>
+                                    <input type="tel" class="form-control" id="telefono" name="telefono" required>
+                                    <div class="invalid-feedback">Ingresa tu teléfono.</div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="servicio" class="form-label">Servicio de interés</label>
+                                    <select class="form-select" id="servicio" name="servicio" required>
+                                        <option value="">Selecciona una opción</option>
+                                        <option value="Contabilidad general">Contabilidad general</option>
+                                        <option value="Asesoría tributaria">Asesoría tributaria</option>
+                                        <option value="Gestión financiera">Gestión financiera</option>
+                                        <option value="Formalización de empresas">Formalización de empresas</option>
+                                        <option value="Asesoría a emprendedores">Asesoría a emprendedores</option>
+                                        <option value="Otro">Otro</option>
+                                    </select>
+                                    <div class="invalid-feedback">Selecciona un servicio.</div>
+                                </div>
+
+                                <div class="col-12">
+                                    <label for="mensaje" class="form-label">Mensaje</label>
+                                    <textarea class="form-control" id="mensaje" name="mensaje" rows="6" required></textarea>
+                                    <div class="invalid-feedback">Escribe tu mensaje.</div>
+                                </div>
+
+                                <div class="col-12">
+                                    <div class="form-check">
+                                        <input class="form-check-input" type="checkbox" id="acepto" required>
+                                        <label class="form-check-label" for="acepto">
+                                            Confirmo que deseo ser contactado para responder esta consulta.
+                                        </label>
+                                        <div class="invalid-feedback">Debes aceptar esta confirmación.</div>
+                                    </div>
+                                </div>
+
+                                <div class="col-12">
+                                    <button type="submit" class="btn btn-brand btn-lg">Enviar consulta</button>
+                                </div>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-5">
+                    <div class="contact-card">
+                        <h2>Datos de contacto</h2>
+
+                        <div class="contact-item">
+                            <i class="bi bi-geo-alt"></i>
+                            <div>
+                                <strong>Ubicación</strong>
+                                <span>Valparaíso, Chile</span>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="bi bi-telephone"></i>
+                            <div>
+                                <strong>Teléfono</strong>
+                                <span>+56 9 1234 5678</span>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="bi bi-envelope"></i>
+                            <div>
+                                <strong>Correo</strong>
+                                <span>contacto@gesfinco.cl</span>
+                            </div>
+                        </div>
+
+                        <div class="contact-item">
+                            <i class="bi bi-clock"></i>
+                            <div>
+                                <strong>Horario</strong>
+                                <span>Lunes a viernes, 09:00 a 18:00</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="content-card mt-4">
+                        <span class="section-kicker">Atención</span>
+                        <h2>Respuesta profesional y oportuna</h2>
+                        <p class="mb-0">
+                            Revisamos cada consulta con seriedad para orientar el primer paso de forma clara y realista.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-row">
+                <p class="mb-0">&copy; <span data-current-year></span> Gesfinco.cl - Todos los derechos reservados.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>

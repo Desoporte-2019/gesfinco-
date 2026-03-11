@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="es" data-bs-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios - Gesfinco.cl</title>
+    <meta name="description" content="8 áreas de servicio: contabilidad, asesoría tributaria, auditoría, servicios laborales, finanzas, consultoría, capacitación y soluciones administrativas. Valparaíso, Chile.">
+    <meta name="keywords" content="contabilidad Valparaíso, asesoría tributaria Chile, auditoría, liquidaciones sueldo, gestión financiera, Gesfinco servicios">
+    <meta name="author" content="Gesfinco - Gestión Financiera y Contable Ltda.">
+
+    <script>
+        (function () {
+            try {
+                var s = localStorage.getItem('gesfinco-theme');
+                var t = (s === 'dark' || s === 'light') ? s : (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+                document.documentElement.setAttribute('data-bs-theme', t);
+            } catch(e) {
+                document.documentElement.setAttribute('data-bs-theme', 'light');
+            }
+        })();
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- WhatsApp flotante -->
+    <a class="whatsapp-float"
+       href="https://wa.me/56998643970?text=Hola%20Gesfinco%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios."
+       target="_blank" rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp">
+        <i class="bi bi-whatsapp"></i>
+    </a>
+
+    <!-- NAVBAR -->
+    <nav class="navbar navbar-expand-lg sticky-top site-navbar">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+                <img src="assets/logo-gesfinco.jpg" alt="Logo Gesfinco" height="40" class="navbar-logo">
+                <span>GESFINCO</span>
+            </a>
+
+            <button class="navbar-toggler" type="button"
+                    data-bs-toggle="collapse"
+                    data-bs-target="#navbarPrincipal"
+                    aria-controls="navbarPrincipal"
+                    aria-expanded="false"
+                    aria-label="Abrir navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarPrincipal">
+                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="servicios.html">Servicios</a></li>
+                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+                </ul>
+
+                <div class="nav-actions ms-lg-3">
+                    <button class="theme-toggle" type="button" id="themeToggle" aria-label="Cambiar a modo oscuro">
+                        <i class="bi bi-moon-stars" id="themeIcon"></i>
+                        <span id="themeLabel">Oscuro</span>
+                    </button>
+                    <a href="contacto.html" class="btn btn-brand">Solicitar asesoría</a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- PAGE HEADER -->
+    <header class="page-header">
+        <div class="container">
+            <span class="section-kicker">Servicios</span>
+            <h1>8 áreas de servicio para la gestión completa de tu empresa</h1>
+            <p>Desde la contabilidad diaria hasta la planificación financiera y capacitación. Un acompañamiento integral, permanente y orientado a resultados reales.</p>
+        </div>
+    </header>
+
+    <!-- ==================== ÁREA 1: CONTABILIDAD ==================== -->
+    <section class="section-block" id="contabilidad">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <div class="nosotros-img-wrap">
+                        <img src="assets/servicios-1.jpg"
+                             alt="Contabilidad general Gesfinco"
+                             loading="lazy">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <span class="section-kicker">Área 1</span>
+                    <h2>Contabilidad General</h2>
+                    <p>Realizamos la confección de las operaciones contables y el registro de los hechos económicos de acuerdo a las normas, principios contables y su normativa NIIF, para dar un razonable grado de seguridad de la información y sus respectivos Estados Financieros.</p>
+                    <ul class="feature-list">
+                        <li><i class="bi bi-check2-circle"></i><span>Contabilidad general de la sociedad.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Estados de resultados contables y extracontables por centros de costos.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Balance general, balance clasificado y estados de resultados tributarios.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Conciliación bancaria.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Organización del circuito de registros.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ÁREA 2: TRIBUTARIA ==================== -->
+    <section class="section-block section-muted" id="tributaria">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 order-lg-2">
+                    <div class="nosotros-img-wrap">
+                        <img src="assets/servicios-2.jpg"
+                             alt="Asesoría tributaria Gesfinco"
+                             loading="lazy">
+                    </div>
+                </div>
+                <div class="col-lg-6 order-lg-1">
+                    <span class="section-kicker">Área 2</span>
+                    <h2>Área Tributaria</h2>
+                    <p>Apoyo completo en el cumplimiento de las obligaciones fiscales, con un enfoque preventivo que reduce contingencias y optimiza la carga tributaria de cada empresa.</p>
+                    <ul class="feature-list">
+                        <li><i class="bi bi-check2-circle"></i><span>Declaración anual de impuesto a la renta y declaraciones juradas.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Determinación de capital propio y renta líquida imponible.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Optimización de declaraciones de rentas.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Declaraciones mensuales IVA — Formulario 29.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Recuperaciones de IVA.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Facturación electrónica ante el SII.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Confección de declaraciones de renta a los socios.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ÁREA 3: AUDITORÍA ==================== -->
+    <section class="section-block" id="auditoria">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <div class="nosotros-img-wrap">
+                        <img src="assets/auditoria.jpg"
+                             alt="Auditoría Gesfinco"
+                             loading="lazy">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <span class="section-kicker">Área 3</span>
+                    <h2>Auditoría</h2>
+                    <p>Nuestra área de auditoría permite estar en constante actualización de las normativas vigentes, contar con un oportuno control sobre la gestión financiera y contable, e interactuar permanentemente con la administración y gerencia.</p>
+                    <ul class="feature-list">
+                        <li><i class="bi bi-check2-circle"></i><span>Auditorías de control interno.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Auditorías de procesos.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Auditorías de control y gestión.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Auditorías contables y tributarias.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Auditorías de procedimientos.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ÁREA 4: LABORAL ==================== -->
+    <section class="section-block section-muted" id="laboral">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6 order-lg-2">
+                    <div class="nosotros-img-wrap">
+                        <img src="assets/laboral.jpg"
+                             alt="Servicios laborales Gesfinco"
+                             loading="lazy">
+                    </div>
+                </div>
+                <div class="col-lg-6 order-lg-1">
+                    <span class="section-kicker">Área 4</span>
+                    <h2>Servicios Laborales y Asesorías Previsionales</h2>
+                    <p>Orientado al correcto y adecuado cumplimiento de las normas y reglamentos vigentes para la contratación de personal, el oportuno pago de las leyes sociales y un asesoramiento laboral permanente.</p>
+                    <ul class="feature-list">
+                        <li><i class="bi bi-check2-circle"></i><span>Confección de contratos de trabajo y finiquitos.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Emisión mensual de liquidaciones de sueldos.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Planillas de pago de imposiciones y pago electrónico.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Cálculo de horas extras, bonos, comisiones y otros estipendios.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Pago mensual de imposiciones — servicio de recaudación electrónica.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Manejo de rol privado y certificados anuales de sueldos.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ÁREA 5: FINANZAS ==================== -->
+    <section class="section-block" id="finanzas">
+        <div class="container">
+            <div class="row g-5 align-items-center">
+                <div class="col-lg-6">
+                    <div class="nosotros-img-wrap">
+                        <img src="assets/servicios-3.jpg"
+                             alt="Gestión financiera Gesfinco"
+                             loading="lazy">
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <span class="section-kicker">Área 5</span>
+                    <h2>Área Finanzas</h2>
+                    <p>Nuestra área de finanzas vela por el correcto uso de fuentes y fondos de la empresa, estableciendo planes de control y presupuestos de asignación con reportes periódicos de visión financiera del negocio a corto, mediano y largo plazo.</p>
+                    <ul class="feature-list">
+                        <li><i class="bi bi-check2-circle"></i><span>Presupuestos de inversión tributaria.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Flujos de caja.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Control de presupuestos destinados a inversión.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Reportes de usos, fuentes y fondos.</span></li>
+                        <li><i class="bi bi-check2-circle"></i><span>Planificación financiera de corto, mediano y largo plazo.</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== ÁREAS 6, 7 Y 8: CARDS ==================== -->
+    <section class="section-block section-muted" id="otros-servicios">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-kicker">Más servicios</span>
+                <h2>Consultoría, Capacitación y Soluciones Administrativas</h2>
+                <p>Servicios complementarios que completan un acompañamiento integral para cada etapa del negocio.</p>
+            </div>
+
+            <div class="row g-4">
+                <!-- Área 6 -->
+                <div class="col-md-6 col-xl-4">
+                    <article class="service-card no-img">
+                        <div class="icon-box"><i class="bi bi-headset"></i></div>
+                        <h3>Área Consultoría</h3>
+                        <p>Brindamos asesorías permanentes en contabilidad, finanzas, auditoría, tributaria y laboral con objetividad y atención de 24 horas para sus consultas.</p>
+                    </article>
+                </div>
+
+                <!-- Área 7 -->
+                <div class="col-md-6 col-xl-4">
+                    <article class="service-card no-img">
+                        <div class="icon-box"><i class="bi bi-mortarboard"></i></div>
+                        <h3>Área Capacitación</h3>
+                        <p>Somos profesionales con formación en competencias laborales y educacionales. Desarrollamos capacitaciones internas a empresas y planes focalizados por departamento.</p>
+                    </article>
+                </div>
+
+                <!-- Área 8 -->
+                <div class="col-md-6 col-xl-4">
+                    <article class="service-card no-img">
+                        <div class="icon-box"><i class="bi bi-diagram-3"></i></div>
+                        <h3>Soluciones Administrativas</h3>
+                        <p>Diseño de circuitos de información, constitución de sociedades e implementación de facturación electrónica ante el SII en no más de 10 días hábiles.</p>
+                    </article>
+                </div>
+            </div>
+
+            <!-- Detalle Soluciones Administrativas -->
+            <div class="row g-4 mt-2">
+                <div class="col-md-6">
+                    <div class="info-panel h-100">
+                        <span class="panel-kicker">Soluciones Organizacionales</span>
+                        <h3 class="h5 mb-3">Diseño de circuitos de información</h3>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check2-circle"></i><span>Flujos de compra y venta — egresos e ingresos.</span></li>
+                            <li><i class="bi bi-check2-circle"></i><span>Procedimientos de control interno con flujograma.</span></li>
+                            <li><i class="bi bi-check2-circle"></i><span>Módulos de compra, ventas y adquisiciones.</span></li>
+                            <li><i class="bi bi-check2-circle"></i><span>Explicación gráfica y didáctica para cada caso.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="info-panel h-100">
+                        <span class="panel-kicker">Constitución y Facturación</span>
+                        <h3 class="h5 mb-3">Trámites para comenzar a operar</h3>
+                        <ul class="feature-list">
+                            <li><i class="bi bi-check2-circle"></i><span>Constitución de sociedades con personalidad jurídica — plazo máximo 10 días.</span></li>
+                            <li><i class="bi bi-check2-circle"></i><span>Compra de RUT digital para facturador electrónico.</span></li>
+                            <li><i class="bi bi-check2-circle"></i><span>Instalación y configuración de software de facturación.</span></li>
+                            <li><i class="bi bi-check2-circle"></i><span>Tramitación y pruebas de autorización ante el SII.</span></li>
+                            <li><i class="bi bi-check2-circle"></i><span>Capacitación en operación del módulo de facturación.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- METODOLOGÍA -->
+    <section class="section-block" id="metodologia">
+        <div class="container">
+            <div class="section-heading">
+                <span class="section-kicker">Metodología</span>
+                <h2>Cómo trabajamos con cada cliente</h2>
+                <p>Un proceso claro mejora la comunicación, reduce errores y ordena el avance del servicio desde el primer día.</p>
+            </div>
+
+            <div class="process-grid">
+                <div class="process-card">
+                    <span>01</span>
+                    <h3>Diagnóstico</h3>
+                    <p>Revisamos la situación actual de la empresa, identificamos urgencias y definimos el alcance real de la necesidad.</p>
+                </div>
+                <div class="process-card">
+                    <span>02</span>
+                    <h3>Plan de trabajo</h3>
+                    <p>Definimos prioridades, tiempos, documentación necesaria y la forma de seguimiento del servicio contratado.</p>
+                </div>
+                <div class="process-card">
+                    <span>03</span>
+                    <h3>Acompañamiento</h3>
+                    <p>Mantenemos control, comunicación periódica y ejecución consistente. Disponibles 24 horas para consultas.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="section-block section-muted">
+        <div class="container">
+            <div class="cta-panel">
+                <div>
+                    <span class="section-kicker">Siguiente paso</span>
+                    <h2>Solicita una evaluación inicial sin compromiso</h2>
+                    <p>Cuéntanos tu contexto y te orientamos con una propuesta acorde a la realidad de tu empresa.</p>
+                </div>
+                <div class="cta-btns">
+                    <a href="contacto.html" class="btn btn-brand btn-lg">Ir a contacto</a>
+                    <a href="https://wa.me/56998643970?text=Hola%20Gesfinco%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios."
+                       target="_blank" rel="noopener noreferrer"
+                       class="btn btn-whatsapp btn-lg">
+                        <i class="bi bi-whatsapp me-2"></i>WhatsApp
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-brand">
+                    <img src="assets/logo-gesfinco.jpg" alt="Logo Gesfinco" height="52">
+                    <p class="footer-tagline">Gestión Financiera y Contable Ltda.<br>Valparaíso, Chile — desde 2005.</p>
+                </div>
+
+                <div class="footer-links">
+                    <strong>Navegación</strong>
+                    <a href="index.html">Inicio</a>
+                    <a href="servicios.html">Servicios</a>
+                    <a href="nosotros.html">Nosotros</a>
+                    <a href="contacto.html">Contacto</a>
+                </div>
+
+                <div class="footer-links">
+                    <strong>Contacto</strong>
+                    <a href="tel:+56998643970">+56 9 9864 3970</a>
+                    <a href="mailto:gestioncontable.LG@gmail.com">gestioncontable.LG@gmail.com</a>
+                    <span>Valparaíso, Chile</span>
+                    <span>Lunes a Viernes 09:00 – 18:00</span>
+                </div>
+
+                <div class="footer-links">
+                    <strong>Redes sociales</strong>
+                    <a href="https://web.facebook.com/gesfinco/" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-facebook me-2"></i>Facebook
+                    </a>
+                    <a href="https://www.instagram.com/gesfinco/" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-instagram me-2"></i>Instagram
+                    </a>
+                    <a href="https://wa.me/56998643970" target="_blank" rel="noopener noreferrer">
+                        <i class="bi bi-whatsapp me-2"></i>WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="footer-row">
+                <p class="mb-0">&copy; <span id="current-year"></span> Gesfinco.cl — Todos los derechos reservados.</p>
+                <div class="footer-social">
+                    <a href="https://web.facebook.com/gesfinco/" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="https://www.instagram.com/gesfinco/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://wa.me/56998643970" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        var ys = document.getElementById('current-year');
+        if (ys) ys.textContent = new Date().getFullYear();
+    </script>
+</body>
+</html>

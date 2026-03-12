@@ -4,19 +4,19 @@
 
 // ── Tema oscuro/claro ───────────────────────────────────────
 (function () {
-    const toggle    = document.getElementById('themeToggle');
-    const icon      = document.getElementById('themeIcon');
-    const label     = document.getElementById('themeLabel');
-    const root      = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const icon   = document.getElementById('themeIcon');
+    const label  = document.getElementById('themeLabel');
+    const root   = document.documentElement;
 
     function aplicarTema(tema) {
         root.setAttribute('data-bs-theme', tema);
         localStorage.setItem('gesfinco-theme', tema);
         if (tema === 'dark') {
-            icon.className  = 'bi bi-sun';
+            icon.className    = 'bi bi-sun';
             label.textContent = 'Claro';
         } else {
-            icon.className  = 'bi bi-moon-stars';
+            icon.className    = 'bi bi-moon-stars';
             label.textContent = 'Oscuro';
         }
     }
@@ -35,7 +35,7 @@
 const yearEl = document.getElementById('current-year');
 if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-// ── Formulario de contacto AJAX ─────────────────────────────
+// ── Formulario Web3Forms ────────────────────────────────────
 (function () {
     const form      = document.getElementById('contactForm');
     const msgBox    = document.getElementById('formMessage');
@@ -47,63 +47,53 @@ if (yearEl) yearEl.textContent = new Date().getFullYear();
         e.preventDefault();
         e.stopPropagation();
 
-        // Validación Bootstrap
         if (!form.checkValidity()) {
             form.classList.add('was-validated');
             return;
         }
 
-        // Estado cargando
         submitBtn.disabled = true;
         submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Enviando...';
         msgBox.innerHTML = '';
 
-        // ── Recoger FormData incluyendo checkbox ──────────────
-        const data = new FormData(form);
-
-        // Asegurar que el checkbox se envía correctamente
-        const checkbox = form.querySelector('#privacidad');
-        if (checkbox && checkbox.checked) {
-            data.set('privacidad', '1');
-        } else {
-            data.delete('privacidad');
-        }
+        // ✅ Convierte FormData a objeto JSON para Web3Forms
+        const data = Object.fromEntries(new FormData(form));
 
         try {
-            const resp = await fetch('contacto.php', {
+            const resp = await fetch('https://api.web3forms.com/submit', {
                 method: 'POST',
-                body: data,
+                headers: {
+                    'Content-Type': 'application/json',
+                    'Accept': 'application/json'
+                },
+                body: JSON.stringify(data)
             });
 
             const json = await resp.json();
 
             if (json.success) {
-                // ✅ Éxito
                 msgBox.innerHTML = `
-                    <div class="alert-form alert-form-success">
+                    <div class="alert alert-success d-flex align-items-center gap-2 mb-3">
                         <i class="bi bi-check-circle-fill"></i>
-                        <span>${json.message}</span>
+                        <span>¡Mensaje enviado! Te contactaremos a la brevedad.</span>
                     </div>`;
                 form.reset();
                 form.classList.remove('was-validated');
             } else {
-                // ❌ Error del servidor
-                msgBox.innerHTML = `
-                    <div class="alert-form alert-form-error">
-                        <i class="bi bi-exclamation-circle-fill"></i>
-                        <span>${json.message}</span>
-                    </div>`;
+                throw new Error(json.message);
             }
 
         } catch (err) {
             msgBox.innerHTML = `
-                <div class="alert-form alert-form-error">
+                <div class="alert alert-danger d-flex align-items-center gap-2 mb-3">
                     <i class="bi bi-exclamation-circle-fill"></i>
-                    <span>Error de conexión. Por favor intenta nuevamente o contáctanos por WhatsApp.</span>
+                    <span>No se pudo enviar. Contáctanos por 
+                        <a href="https://wa.me/56998643970">WhatsApp</a>.
+                    </span>
                 </div>`;
         } finally {
             submitBtn.disabled = false;
-            submitBtn.innerHTML = '<i class="bi bi-send me-2"></i>Enviar mensaje';
+            submitBtn.innerHTML = '<i class="bi bi-send me-2"></i>Enviar consulta';
             msgBox.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
         }
     });

@@ -29,23 +29,111 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Ajuste para que toda la card sea cliqueable */
+        .service-card-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            height: 100%;
+        }
+        .service-card-link:hover {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* Mantener los efectos hover originales */
+        .service-card-link:hover .service-card {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(var(--bs-primary-rgb), 0.15);
+        }
+        .service-card-link:hover .service-card::before {
+            height: 100%;
+        }
+        .service-card-link:hover .icon-box {
+            background: var(--bs-primary);
+            color: #fff;
+            border-color: var(--bs-primary);
+        }
+
+        /* Estilos para los indicadores económicos */
+        .indicadores-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            background: rgba(var(--bs-primary-rgb), 0.1);
+            padding: 0.4rem 0.8rem;
+            border-radius: 50px;
+            color: var(--bs-primary);
+            font-size: 0.8rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.2s ease;
+            border: 1px solid transparent;
+        }
+        .indicadores-link:hover {
+            background: rgba(var(--bs-primary-rgb), 0.2);
+            color: var(--bs-primary);
+            border-color: rgba(var(--bs-primary-rgb), 0.3);
+        }
+        .indicadores-link span {
+            white-space: nowrap;
+        }
+        @media (max-width: 768px) {
+            .indicadores-link {
+                font-size: 0.7rem;
+                padding: 0.2rem 0.5rem;
+            }
+        }
+        @media (max-width: 576px) {
+            .nav-actions {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            .indicadores-link {
+                order: -1;
+                width: 100%;
+                justify-content: center;
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
 </head>
 <body>
 
-    <!-- WhatsApp flotante -->
-    <a class="whatsapp-float"
-       href="https://wa.me/56998643970?text=Hola%20Gesfinco%2C%20quiero%20solicitar%20asesor%C3%ADa."
-       target="_blank" rel="noopener noreferrer"
-       aria-label="Contactar por WhatsApp">
-        <i class="bi bi-whatsapp"></i>
-    </a>
+    <!-- BOTONES FLOTANTES INDEPENDIENTES: WhatsApp (izquierda) y Messenger (derecha) -->
+    <div class="whatsapp-float-btn">
+        <a href="https://wa.me/56998643970?text=Hola%20Gesfinco%2C%20quiero%20solicitar%20asesor%C3%ADa."
+           class="float-btn-individual whatsapp-btn"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Contactar por WhatsApp">
+            <i class="bi bi-whatsapp"></i>
+            <span class="btn-label">WhatsApp</span>
+        </a>
+    </div>
+
+    <div class="messenger-float-btn">
+        <a href="https://m.me/gesfinco"
+           class="float-btn-individual messenger-btn"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Contactar por Messenger">
+            <i class="bi bi-messenger"></i>
+            <span class="btn-label">Messenger</span>
+        </a>
+    </div>
+    <!-- FIN BOTONES FLOTANTES INDEPENDIENTES -->
 
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg sticky-top site-navbar">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
-                <img src="assets/logo-gesfinco.jpg" alt="Logo Gesfinco" height="40" class="navbar-logo">
-                <span>GESFINCO</span>
+                <!-- NUEVO LOGO (ruta con espacios, se recomienda renombrar el archivo sin espacios) -->
+                <img src="assets/WhatsApp Image 2026-03-12 at 19.37.39.jpeg" alt="Logo Gesfinco" height="40" class="navbar-logo">
+                <div>
+                    <div class="brand-main">GESFINCO</div>
+                    <small class="brand-sub">GESTIÓN FINANCIERA Y CONTABLE LTDA.</small>
+                </div>
             </a>
 
             <button class="navbar-toggler" type="button"
@@ -66,6 +154,15 @@
                 </ul>
 
                 <div class="nav-actions ms-lg-3">
+                    <!-- INDICADORES ECONÓMICOS (Dólar, UF, UTM) -->
+                    <a href="https://www.sii.cl" target="_blank" class="indicadores-link" id="indicadores" title="Ver indicadores en SII.cl">
+                        <span id="dolar">USD: --</span>
+                        <span>|</span>
+                        <span id="uf">UF: --</span>
+                        <span>|</span>
+                        <span id="utm">UTM: --</span>
+                    </a>
+
                     <button class="theme-toggle" type="button" id="themeToggle" aria-label="Cambiar a modo oscuro">
                         <i class="bi bi-moon-stars" id="themeIcon"></i>
                         <span id="themeLabel">Oscuro</span>
@@ -139,7 +236,7 @@
         </div>
     </section>
 
-    <!-- SERVICIOS -->
+    <!-- SERVICIOS (8 áreas) -->
     <section class="section-block">
         <div class="container">
             <div class="section-heading">
@@ -149,52 +246,124 @@
             </div>
 
             <div class="row g-4">
+                <!-- 1. Contabilidad General -->
                 <div class="col-md-6 col-xl-4">
-                    <article class="service-card">
-                        <div class="icon-box"><i class="bi bi-journal-text"></i></div>
-                        <h3>Contabilidad General</h3>
-                        <p>Registro contable, estados de resultados, balance general, conciliación bancaria y organización del circuito de registros bajo normas NIIF.</p>
-                    </article>
+                    <a href="servicios/contabilidad-general.html" class="service-card-link">
+                        <article class="service-card no-img">
+                            <div class="service-card-body">
+                                <div class="icon-box">
+                                    <i class="bi bi-journal-text"></i>
+                                </div>
+                                <h3>Contabilidad General</h3>
+                                <p>Registro contable, estados de resultados, balance general, conciliación bancaria y organización del circuito de registros bajo normas NIIF.</p>
+                            </div>
+                        </article>
+                    </a>
                 </div>
 
+                <!-- 2. Área Tributaria -->
                 <div class="col-md-6 col-xl-4">
-                    <article class="service-card">
-                        <div class="icon-box"><i class="bi bi-file-earmark-check"></i></div>
-                        <h3>Área Tributaria</h3>
-                        <p>Declaración anual de renta, IVA mensual, declaraciones juradas, optimización tributaria, recuperación de IVA y facturación electrónica.</p>
-                    </article>
+                    <a href="servicios/area-tributaria.html" class="service-card-link">
+                        <article class="service-card no-img">
+                            <div class="service-card-body">
+                                <div class="icon-box">
+                                    <i class="bi bi-file-earmark-check"></i>
+                                </div>
+                                <h3>Área Tributaria</h3>
+                                <p>Declaración anual de renta, IVA mensual, declaraciones juradas, optimización tributaria, recuperación de IVA y facturación electrónica.</p>
+                            </div>
+                        </article>
+                    </a>
                 </div>
 
+                <!-- 3. Auditoría -->
                 <div class="col-md-6 col-xl-4">
-                    <article class="service-card">
-                        <div class="icon-box"><i class="bi bi-search"></i></div>
-                        <h3>Auditoría</h3>
-                        <p>Auditorías de control interno, de procesos, contables, tributarias y de procedimientos para mantener la gestión bajo control permanente.</p>
-                    </article>
+                    <a href="servicios/auditoria.html" class="service-card-link">
+                        <article class="service-card no-img">
+                            <div class="service-card-body">
+                                <div class="icon-box">
+                                    <i class="bi bi-search"></i>
+                                </div>
+                                <h3>Auditoría</h3>
+                                <p>Auditorías de control interno, de procesos, contables, tributarias y de procedimientos para mantener la gestión bajo control permanente.</p>
+                            </div>
+                        </article>
+                    </a>
                 </div>
 
+                <!-- 4. Servicios Laborales -->
                 <div class="col-md-6 col-xl-4">
-                    <article class="service-card">
-                        <div class="icon-box"><i class="bi bi-person-badge"></i></div>
-                        <h3>Servicios Laborales</h3>
-                        <p>Contratos, finiquitos, liquidaciones de sueldo, pago de imposiciones, cálculo de horas extras, bonos y manejo de rol privado.</p>
-                    </article>
+                    <a href="servicios/servicios-laborales.html" class="service-card-link">
+                        <article class="service-card no-img">
+                            <div class="service-card-body">
+                                <div class="icon-box">
+                                    <i class="bi bi-person-badge"></i>
+                                </div>
+                                <h3>Servicios Laborales</h3>
+                                <p>Contratos, finiquitos, liquidaciones de sueldo, pago de imposiciones, cálculo de horas extras, bonos y manejo de rol privado.</p>
+                            </div>
+                        </article>
+                    </a>
                 </div>
 
+                <!-- 5. Área Finanzas -->
                 <div class="col-md-6 col-xl-4">
-                    <article class="service-card">
-                        <div class="icon-box"><i class="bi bi-bar-chart-line"></i></div>
-                        <h3>Área Finanzas</h3>
-                        <p>Presupuestos de inversión, flujos de caja, planificación financiera y reportes periódicos de corto, mediano y largo plazo.</p>
-                    </article>
+                    <a href="servicios/area-finanzas.html" class="service-card-link">
+                        <article class="service-card no-img">
+                            <div class="service-card-body">
+                                <div class="icon-box">
+                                    <i class="bi bi-bar-chart-line"></i>
+                                </div>
+                                <h3>Área Finanzas</h3>
+                                <p>Presupuestos de inversión, flujos de caja, planificación financiera y reportes periódicos de corto, mediano y largo plazo.</p>
+                            </div>
+                        </article>
+                    </a>
                 </div>
 
+                <!-- 6. Soluciones Administrativas -->
                 <div class="col-md-6 col-xl-4">
-                    <article class="service-card">
-                        <div class="icon-box"><i class="bi bi-building"></i></div>
-                        <h3>Soluciones Administrativas</h3>
-                        <p>Constitución de sociedades, diseño de circuitos de información e implementación de facturación electrónica ante el SII.</p>
-                    </article>
+                    <a href="servicios/soluciones-administrativas.html" class="service-card-link">
+                        <article class="service-card no-img">
+                            <div class="service-card-body">
+                                <div class="icon-box">
+                                    <i class="bi bi-building"></i>
+                                </div>
+                                <h3>Soluciones Administrativas</h3>
+                                <p>Constitución de sociedades, diseño de circuitos de información e implementación de facturación electrónica ante el SII.</p>
+                            </div>
+                        </article>
+                    </a>
+                </div>
+
+                <!-- 7. Capacitación y Formación -->
+                <div class="col-md-6 col-xl-4">
+                    <a href="servicios/capacitacion.html" class="service-card-link">
+                        <article class="service-card no-img">
+                            <div class="service-card-body">
+                                <div class="icon-box">
+                                    <i class="bi bi-mortarboard"></i>
+                                </div>
+                                <h3>Capacitación y Formación</h3>
+                                <p>Cursos y talleres en materia contable, tributaria y financiera para empresas y emprendedores.</p>
+                            </div>
+                        </article>
+                    </a>
+                </div>
+
+                <!-- 8. Outsourcing Contable -->
+                <div class="col-md-6 col-xl-4">
+                    <a href="servicios/outsourcing-contable.html" class="service-card-link">
+                        <article class="service-card no-img">
+                            <div class="service-card-body">
+                                <div class="icon-box">
+                                    <i class="bi bi-briefcase"></i>
+                                </div>
+                                <h3>Outsourcing Contable</h3>
+                                <p>Externalización de procesos contables y administrativos para que te concentres en tu negocio.</p>
+                            </div>
+                        </article>
+                    </a>
                 </div>
             </div>
 
@@ -288,6 +457,7 @@
         <div class="container">
             <div class="footer-main">
                 <div class="footer-brand">
+                    <!-- Logo del footer (se mantiene el original, pero puedes actualizarlo si lo deseas) -->
                     <img src="assets/logo-gesfinco.jpg" alt="Logo Gesfinco" height="52">
                     <p class="footer-tagline">Gestión Financiera y Contable Ltda.<br>Valparaíso, Chile — desde 2005.</p>
                 </div>
@@ -344,6 +514,42 @@
     <script>
         var ys = document.getElementById('current-year');
         if (ys) ys.textContent = new Date().getFullYear();
+
+        // Obtener indicadores económicos desde mindicador.cl
+        (function() {
+            const dolarEl = document.getElementById('dolar');
+            const ufEl = document.getElementById('uf');
+            const utmEl = document.getElementById('utm');
+
+            if (!dolarEl || !ufEl || !utmEl) return;
+
+            // Función para formatear número
+            function formatCurrency(value) {
+                return new Intl.NumberFormat('es-CL', { minimumFractionDigits: 0, maximumFractionDigits: 0 }).format(value);
+            }
+
+            // Obtener valores
+            fetch('https://mindicador.cl/api')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.dolar && data.dolar.valor) {
+                        dolarEl.textContent = `USD: $${formatCurrency(data.dolar.valor)}`;
+                    }
+                    if (data.uf && data.uf.valor) {
+                        ufEl.textContent = `UF: $${formatCurrency(data.uf.valor)}`;
+                    }
+                    if (data.utm && data.utm.valor) {
+                        utmEl.textContent = `UTM: $${formatCurrency(data.utm.valor)}`;
+                    }
+                })
+                .catch(error => {
+                    console.error('Error al obtener indicadores:', error);
+                    // Fallback a valores de ejemplo
+                    dolarEl.textContent = 'USD: $950';
+                    ufEl.textContent = 'UF: $36.500';
+                    utmEl.textContent = 'UTM: $65.000';
+                });
+        })();
     </script>
 </body>
 </html>

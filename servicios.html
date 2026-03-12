@@ -26,23 +26,72 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
     <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Asegurar que toda la card sea un enlace cliqueable */
+        .service-card-link {
+            display: block;
+            text-decoration: none;
+            color: inherit;
+            height: 100%;
+        }
+        .service-card-link:hover {
+            text-decoration: none;
+            color: inherit;
+        }
+        /* Mantener los efectos hover originales de la card */
+        .service-card-link:hover .service-card {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(var(--bs-primary-rgb), 0.15);
+        }
+        .service-card-link:hover .service-card::before {
+            height: 100%;
+        }
+        .service-card-link:hover .icon-box {
+            background: var(--bs-primary);
+            color: #fff;
+            border-color: var(--bs-primary);
+        }
+        /* Restaurar cursor pointer en los títulos (por si acaso) */
+        .service-card h3 {
+            cursor: pointer;
+        }
+    </style>
 </head>
 <body>
 
-    <!-- WhatsApp flotante -->
-    <a class="whatsapp-float"
-       href="https://wa.me/56998643970?text=Hola%20Gesfinco%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios."
-       target="_blank" rel="noopener noreferrer"
-       aria-label="Contactar por WhatsApp">
-        <i class="bi bi-whatsapp"></i>
-    </a>
+    <!-- BOTONES FLOTANTES INDEPENDIENTES: WhatsApp (izquierda) y Messenger (derecha) -->
+    <div class="whatsapp-float-btn">
+        <a href="https://wa.me/56998643970?text=Hola%20Gesfinco%2C%20quiero%20informaci%C3%B3n%20sobre%20sus%20servicios."
+           class="float-btn-individual whatsapp-btn"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Contactar por WhatsApp">
+            <i class="bi bi-whatsapp"></i>
+            <span class="btn-label">WhatsApp</span>
+        </a>
+    </div>
+
+    <div class="messenger-float-btn">
+        <a href="https://m.me/gesfinco"
+           class="float-btn-individual messenger-btn"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Contactar por Messenger">
+            <i class="bi bi-messenger"></i>
+            <span class="btn-label">Messenger</span>
+        </a>
+    </div>
+    <!-- FIN BOTONES FLOTANTES INDEPENDIENTES -->
 
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg sticky-top site-navbar">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
                 <img src="assets/logo-gesfinco.jpg" alt="Logo Gesfinco" height="40" class="navbar-logo">
-                <span>GESFINCO</span>
+                <div>
+                    <div class="brand-main">GESFINCO</div>
+                    <small class="brand-sub">GESTIÓN FINANCIERA Y CONTABLE LTDA.</small>
+                </div>
             </a>
 
             <button class="navbar-toggler" type="button"
@@ -82,216 +131,135 @@
         </div>
     </header>
 
-    <!-- ==================== ÁREA 1: CONTABILIDAD ==================== -->
-    <section class="section-block" id="contabilidad">
+    <!-- TODOS LOS SERVICIOS EN FORMATO DE CARDS (8 CARDS) -->
+    <section class="section-block">
         <div class="container">
-            <div class="row g-5 align-items-center">
-                <div class="col-lg-6">
-                    <div class="nosotros-img-wrap">
-                        <img src="assets/servicios-1.jpg"
-                             alt="Contabilidad general Gesfinco"
-                             loading="lazy">
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <span class="section-kicker">Área 1</span>
-                    <h2>Contabilidad General</h2>
-                    <p>Realizamos la confección de las operaciones contables y el registro de los hechos económicos de acuerdo a las normas, principios contables y su normativa NIIF, para dar un razonable grado de seguridad de la información y sus respectivos Estados Financieros.</p>
-                    <ul class="feature-list">
-                        <li><i class="bi bi-check2-circle"></i><span>Contabilidad general de la sociedad.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Estados de resultados contables y extracontables por centros de costos.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Balance general, balance clasificado y estados de resultados tributarios.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Conciliación bancaria.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Organización del circuito de registros.</span></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== ÁREA 2: TRIBUTARIA ==================== -->
-    <section class="section-block section-muted" id="tributaria">
-        <div class="container">
-            <div class="row g-5 align-items-center">
-                <div class="col-lg-6 order-lg-2">
-                    <div class="nosotros-img-wrap">
-                        <img src="assets/servicios-2.jpg"
-                             alt="Asesoría tributaria Gesfinco"
-                             loading="lazy">
-                    </div>
-                </div>
-                <div class="col-lg-6 order-lg-1">
-                    <span class="section-kicker">Área 2</span>
-                    <h2>Área Tributaria</h2>
-                    <p>Apoyo completo en el cumplimiento de las obligaciones fiscales, con un enfoque preventivo que reduce contingencias y optimiza la carga tributaria de cada empresa.</p>
-                    <ul class="feature-list">
-                        <li><i class="bi bi-check2-circle"></i><span>Declaración anual de impuesto a la renta y declaraciones juradas.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Determinación de capital propio y renta líquida imponible.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Optimización de declaraciones de rentas.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Declaraciones mensuales IVA — Formulario 29.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Recuperaciones de IVA.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Facturación electrónica ante el SII.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Confección de declaraciones de renta a los socios.</span></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== ÁREA 3: AUDITORÍA ==================== -->
-    <section class="section-block" id="auditoria">
-        <div class="container">
-            <div class="row g-5 align-items-center">
-                <div class="col-lg-6">
-                    <div class="nosotros-img-wrap">
-                        <img src="assets/auditoria.jpg"
-                             alt="Auditoría Gesfinco"
-                             loading="lazy">
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <span class="section-kicker">Área 3</span>
-                    <h2>Auditoría</h2>
-                    <p>Nuestra área de auditoría permite estar en constante actualización de las normativas vigentes, contar con un oportuno control sobre la gestión financiera y contable, e interactuar permanentemente con la administración y gerencia.</p>
-                    <ul class="feature-list">
-                        <li><i class="bi bi-check2-circle"></i><span>Auditorías de control interno.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Auditorías de procesos.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Auditorías de control y gestión.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Auditorías contables y tributarias.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Auditorías de procedimientos.</span></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== ÁREA 4: LABORAL ==================== -->
-    <section class="section-block section-muted" id="laboral">
-        <div class="container">
-            <div class="row g-5 align-items-center">
-                <div class="col-lg-6 order-lg-2">
-                    <div class="nosotros-img-wrap">
-                        <img src="assets/laboral.jpg"
-                             alt="Servicios laborales Gesfinco"
-                             loading="lazy">
-                    </div>
-                </div>
-                <div class="col-lg-6 order-lg-1">
-                    <span class="section-kicker">Área 4</span>
-                    <h2>Servicios Laborales y Asesorías Previsionales</h2>
-                    <p>Orientado al correcto y adecuado cumplimiento de las normas y reglamentos vigentes para la contratación de personal, el oportuno pago de las leyes sociales y un asesoramiento laboral permanente.</p>
-                    <ul class="feature-list">
-                        <li><i class="bi bi-check2-circle"></i><span>Confección de contratos de trabajo y finiquitos.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Emisión mensual de liquidaciones de sueldos.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Planillas de pago de imposiciones y pago electrónico.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Cálculo de horas extras, bonos, comisiones y otros estipendios.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Pago mensual de imposiciones — servicio de recaudación electrónica.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Manejo de rol privado y certificados anuales de sueldos.</span></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== ÁREA 5: FINANZAS ==================== -->
-    <section class="section-block" id="finanzas">
-        <div class="container">
-            <div class="row g-5 align-items-center">
-                <div class="col-lg-6">
-                    <div class="nosotros-img-wrap">
-                        <img src="assets/servicios-3.jpg"
-                             alt="Gestión financiera Gesfinco"
-                             loading="lazy">
-                    </div>
-                </div>
-                <div class="col-lg-6">
-                    <span class="section-kicker">Área 5</span>
-                    <h2>Área Finanzas</h2>
-                    <p>Nuestra área de finanzas vela por el correcto uso de fuentes y fondos de la empresa, estableciendo planes de control y presupuestos de asignación con reportes periódicos de visión financiera del negocio a corto, mediano y largo plazo.</p>
-                    <ul class="feature-list">
-                        <li><i class="bi bi-check2-circle"></i><span>Presupuestos de inversión tributaria.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Flujos de caja.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Control de presupuestos destinados a inversión.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Reportes de usos, fuentes y fondos.</span></li>
-                        <li><i class="bi bi-check2-circle"></i><span>Planificación financiera de corto, mediano y largo plazo.</span></li>
-                    </ul>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== ÁREAS 6, 7 Y 8: CARDS ==================== -->
-    <section class="section-block section-muted" id="otros-servicios">
-        <div class="container">
-            <div class="section-heading">
-                <span class="section-kicker">Más servicios</span>
-                <h2>Consultoría, Capacitación y Soluciones Administrativas</h2>
-                <p>Servicios complementarios que completan un acompañamiento integral para cada etapa del negocio.</p>
-            </div>
-
             <div class="row g-4">
-                <!-- Área 6 -->
+                <!-- 1. Contabilidad General -->
                 <div class="col-md-6 col-xl-4">
-                    <article class="service-card no-img">
-                        <div class="icon-box"><i class="bi bi-headset"></i></div>
-                        <h3>Área Consultoría</h3>
-                        <p>Brindamos asesorías permanentes en contabilidad, finanzas, auditoría, tributaria y laboral con objetividad y atención de 24 horas para sus consultas.</p>
-                    </article>
+                    <a href="servicios/contabilidad-general.html" class="service-card-link">
+                        <article class="service-card no-img">
+                            <div class="service-card-body">
+                                <div class="icon-box">
+                                    <i class="bi bi-journal-text"></i>
+                                </div>
+                                <h3>Contabilidad General</h3>
+                                <p>Registro contable, estados de resultados, balance general, conciliación bancaria y organización del circuito de registros bajo normas NIIF.</p>
+                            </div>
+                        </article>
+                    </a>
                 </div>
 
-                <!-- Área 7 -->
+                <!-- 2. Área Tributaria -->
                 <div class="col-md-6 col-xl-4">
-                    <article class="service-card no-img">
-                        <div class="icon-box"><i class="bi bi-mortarboard"></i></div>
-                        <h3>Área Capacitación</h3>
-                        <p>Somos profesionales con formación en competencias laborales y educacionales. Desarrollamos capacitaciones internas a empresas y planes focalizados por departamento.</p>
-                    </article>
+                    <a href="servicios/area-tributaria.html" class="service-card-link">
+                        <article class="service-card no-img">
+                            <div class="service-card-body">
+                                <div class="icon-box">
+                                    <i class="bi bi-file-earmark-check"></i>
+                                </div>
+                                <h3>Área Tributaria</h3>
+                                <p>Declaración anual de renta, IVA mensual, declaraciones juradas, optimización tributaria, recuperación de IVA y facturación electrónica.</p>
+                            </div>
+                        </article>
+                    </a>
                 </div>
 
-                <!-- Área 8 -->
+                <!-- 3. Auditoría -->
                 <div class="col-md-6 col-xl-4">
-                    <article class="service-card no-img">
-                        <div class="icon-box"><i class="bi bi-diagram-3"></i></div>
-                        <h3>Soluciones Administrativas</h3>
-                        <p>Diseño de circuitos de información, constitución de sociedades e implementación de facturación electrónica ante el SII en no más de 10 días hábiles.</p>
-                    </article>
-                </div>
-            </div>
-
-            <!-- Detalle Soluciones Administrativas -->
-            <div class="row g-4 mt-2">
-                <div class="col-md-6">
-                    <div class="info-panel h-100">
-                        <span class="panel-kicker">Soluciones Organizacionales</span>
-                        <h3 class="h5 mb-3">Diseño de circuitos de información</h3>
-                        <ul class="feature-list">
-                            <li><i class="bi bi-check2-circle"></i><span>Flujos de compra y venta — egresos e ingresos.</span></li>
-                            <li><i class="bi bi-check2-circle"></i><span>Procedimientos de control interno con flujograma.</span></li>
-                            <li><i class="bi bi-check2-circle"></i><span>Módulos de compra, ventas y adquisiciones.</span></li>
-                            <li><i class="bi bi-check2-circle"></i><span>Explicación gráfica y didáctica para cada caso.</span></li>
-                        </ul>
-                    </div>
+                    <a href="servicios/auditoria.html" class="service-card-link">
+                        <article class="service-card no-img">
+                            <div class="service-card-body">
+                                <div class="icon-box">
+                                    <i class="bi bi-search"></i>
+                                </div>
+                                <h3>Auditoría</h3>
+                                <p>Auditorías de control interno, de procesos, contables, tributarias y de procedimientos para mantener la gestión bajo control permanente.</p>
+                            </div>
+                        </article>
+                    </a>
                 </div>
 
-                <div class="col-md-6">
-                    <div class="info-panel h-100">
-                        <span class="panel-kicker">Constitución y Facturación</span>
-                        <h3 class="h5 mb-3">Trámites para comenzar a operar</h3>
-                        <ul class="feature-list">
-                            <li><i class="bi bi-check2-circle"></i><span>Constitución de sociedades con personalidad jurídica — plazo máximo 10 días.</span></li>
-                            <li><i class="bi bi-check2-circle"></i><span>Compra de RUT digital para facturador electrónico.</span></li>
-                            <li><i class="bi bi-check2-circle"></i><span>Instalación y configuración de software de facturación.</span></li>
-                            <li><i class="bi bi-check2-circle"></i><span>Tramitación y pruebas de autorización ante el SII.</span></li>
-                            <li><i class="bi bi-check2-circle"></i><span>Capacitación en operación del módulo de facturación.</span></li>
-                        </ul>
-                    </div>
+                <!-- 4. Servicios Laborales -->
+                <div class="col-md-6 col-xl-4">
+                    <a href="servicios/servicios-laborales.html" class="service-card-link">
+                        <article class="service-card no-img">
+                            <div class="service-card-body">
+                                <div class="icon-box">
+                                    <i class="bi bi-person-badge"></i>
+                                </div>
+                                <h3>Servicios Laborales</h3>
+                                <p>Contratos, finiquitos, liquidaciones de sueldo, pago de imposiciones, cálculo de horas extras, bonos y manejo de rol privado.</p>
+                            </div>
+                        </article>
+                    </a>
+                </div>
+
+                <!-- 5. Área Finanzas -->
+                <div class="col-md-6 col-xl-4">
+                    <a href="servicios/area-finanzas.html" class="service-card-link">
+                        <article class="service-card no-img">
+                            <div class="service-card-body">
+                                <div class="icon-box">
+                                    <i class="bi bi-bar-chart-line"></i>
+                                </div>
+                                <h3>Área Finanzas</h3>
+                                <p>Presupuestos de inversión, flujos de caja, planificación financiera y reportes periódicos de corto, mediano y largo plazo.</p>
+                            </div>
+                        </article>
+                    </a>
+                </div>
+
+                <!-- 6. Soluciones Administrativas -->
+                <div class="col-md-6 col-xl-4">
+                    <a href="servicios/soluciones-administrativas.html" class="service-card-link">
+                        <article class="service-card no-img">
+                            <div class="service-card-body">
+                                <div class="icon-box">
+                                    <i class="bi bi-building"></i>
+                                </div>
+                                <h3>Soluciones Administrativas</h3>
+                                <p>Constitución de sociedades, diseño de circuitos de información e implementación de facturación electrónica ante el SII.</p>
+                            </div>
+                        </article>
+                    </a>
+                </div>
+
+                <!-- 7. Capacitación y Formación -->
+                <div class="col-md-6 col-xl-4">
+                    <a href="servicios/capacitacion.html" class="service-card-link">
+                        <article class="service-card no-img">
+                            <div class="service-card-body">
+                                <div class="icon-box">
+                                    <i class="bi bi-mortarboard"></i>
+                                </div>
+                                <h3>Capacitación y Formación</h3>
+                                <p>Cursos y talleres en materia contable, tributaria y financiera para empresas y emprendedores.</p>
+                            </div>
+                        </article>
+                    </a>
+                </div>
+
+                <!-- 8. Outsourcing Contable -->
+                <div class="col-md-6 col-xl-4">
+                    <a href="servicios/outsourcing-contable.html" class="service-card-link">
+                        <article class="service-card no-img">
+                            <div class="service-card-body">
+                                <div class="icon-box">
+                                    <i class="bi bi-briefcase"></i>
+                                </div>
+                                <h3>Outsourcing Contable</h3>
+                                <p>Externalización de procesos contables y administrativos para que te concentres en tu negocio.</p>
+                            </div>
+                        </article>
+                    </a>
                 </div>
             </div>
         </div>
     </section>
 
     <!-- METODOLOGÍA -->
-    <section class="section-block" id="metodologia">
+    <section class="section-block section-muted" id="metodologia">
         <div class="container">
             <div class="section-heading">
                 <span class="section-kicker">Metodología</span>

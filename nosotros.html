@@ -29,20 +29,39 @@
 </head>
 <body>
 
-    <!-- WhatsApp flotante -->
-    <a class="whatsapp-float"
-       href="https://wa.me/56998643970?text=Hola%20Gesfinco%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n."
-       target="_blank" rel="noopener noreferrer"
-       aria-label="Contactar por WhatsApp">
-        <i class="bi bi-whatsapp"></i>
-    </a>
+    <!-- BOTONES FLOTANTES INDEPENDIENTES: WhatsApp (izquierda) y Messenger (derecha) -->
+    <div class="whatsapp-float-btn">
+        <a href="https://wa.me/56998643970?text=Hola%20Gesfinco%2C%20quiero%20m%C3%A1s%20informaci%C3%B3n."
+           class="float-btn-individual whatsapp-btn"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Contactar por WhatsApp">
+            <i class="bi bi-whatsapp"></i>
+            <span class="btn-label">WhatsApp</span>
+        </a>
+    </div>
+
+    <div class="messenger-float-btn">
+        <a href="https://m.me/gesfinco"
+           class="float-btn-individual messenger-btn"
+           target="_blank"
+           rel="noopener noreferrer"
+           aria-label="Contactar por Messenger">
+            <i class="bi bi-messenger"></i>
+            <span class="btn-label">Messenger</span>
+        </a>
+    </div>
+    <!-- FIN BOTONES FLOTANTES INDEPENDIENTES -->
 
     <!-- NAVBAR -->
     <nav class="navbar navbar-expand-lg sticky-top site-navbar">
         <div class="container">
             <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
                 <img src="assets/logo-gesfinco.jpg" alt="Logo Gesfinco" height="40" class="navbar-logo">
-                <span>GESFINCO</span>
+                <div>
+                    <div class="brand-main">GESFINCO</div>
+                    <small class="brand-sub">GESTIÓN FINANCIERA Y CONTABLE LTDA.</small>
+                </div>
             </a>
 
             <button class="navbar-toggler" type="button"

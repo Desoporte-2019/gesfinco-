@@ -1,201 +1,728 @@
 <!DOCTYPE html>
 <html lang="es" data-bs-theme="light">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contacto - Gesfinco.cl</title>
-    <meta name="description" content="Contacto para asesoría contable, financiera y tributaria en Chile.">
-    <meta name="keywords" content="contacto Gesfinco, contabilidad, asesoría financiera, Chile">
-    <meta name="author" content="Gesfinco">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contacto - Gesfinco.cl</title>
 
-    <script>
-        (function () {
-            const savedTheme = localStorage.getItem('gesfinco-theme');
-            const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-            document.documentElement.setAttribute('data-bs-theme', savedTheme || systemTheme);
-        })();
-    </script>
+  <script>
+    (function() {
+      try {
+        var s = localStorage.getItem('gesfinco-theme');
+        var t = (s === 'dark' || s === 'light') ? s :
+          (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-bs-theme', t);
+      } catch(e) {
+        document.documentElement.setAttribute('data-bs-theme', 'light');
+      }
+    })();
+  </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
 
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
-    <link rel="stylesheet" href="css/style.css">
+  <!-- Bootstrap + Iconos -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+  <style>
+    :root {
+      --font-base: 'Inter', sans-serif;
+      --font-heading: 'Manrope', sans-serif;
+      --radius-sm: 12px;
+      --radius-md: 18px;
+      --radius-lg: 24px;
+      --shadow-sm: 0 10px 28px rgba(15, 23, 42, 0.06);
+      --shadow-md: 0 18px 40px rgba(15, 23, 42, 0.10);
+      --transition: 0.25s ease;
+      --container-max: 1180px;
+    }
+
+    /* Tema claro: azul celeste */
+    html[data-bs-theme="light"] {
+      --bg: #f3f6fb;
+      --surface: #ffffff;
+      --surface-soft: #f8fafc;
+      --surface-alt: #eef2f7;
+      --text: #152235;
+      --text-muted: #5d697b;
+      --border: rgba(21, 34, 53, 0.10);
+      --border-strong: rgba(21, 34, 53, 0.18);
+      --primary: #2A7DE1;          /* Azul celeste */
+      --primary-hover: #1e63b0;
+      --success: #198754;
+      --navbar-bg: rgba(255, 255, 255, 0.88);
+      --footer-bg: #0f1724;
+      --footer-text: #eaf0f7;
+      --hero-grad-1: rgba(42, 125, 225, 0.07);
+      --hero-grad-2: rgba(25, 135, 84, 0.05);
+      --whatsapp: #25d366;
+      --card-img-bg: #e8edf4;
+    }
+
+    /* Tema oscuro: azul más suave */
+    html[data-bs-theme="dark"] {
+      --bg: #0b1220;
+      --surface: #111a2b;
+      --surface-soft: #0f1726;
+      --surface-alt: #182235;
+      --text: #edf3fb;
+      --text-muted: #aab6c8;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-strong: rgba(255, 255, 255, 0.16);
+      --primary: #8FB1D6;          /* Azul celeste claro */
+      --primary-hover: #a6c2df;
+      --success: #6fd0a3;
+      --navbar-bg: rgba(11, 18, 32, 0.85);
+      --footer-bg: #07101a;
+      --footer-text: #dbe5f2;
+      --hero-grad-1: rgba(143, 177, 214, 0.10);
+      --hero-grad-2: rgba(111, 208, 163, 0.08);
+      --whatsapp: #25d366;
+      --card-img-bg: #182235;
+    }
+
+    /* ===== RESET ===== */
+    *, *::before, *::after { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      margin: 0;
+      font-family: var(--font-base);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+      transition: background-color var(--transition), color var(--transition);
+    }
+
+    img { max-width: 100%; height: auto; display: block; }
+
+    a {
+      text-decoration: none;
+      transition: all var(--transition);
+    }
+
+    h1, h2, h3, h4, h5, h6, .navbar-brand {
+      font-family: var(--font-heading);
+      color: var(--text);
+      letter-spacing: -0.03em;
+      line-height: 1.12;
+      margin-top: 0;
+    }
+
+    p { color: var(--text-muted); }
+
+    .container { max-width: var(--container-max); }
+
+    /* ===== NAVBAR ===== */
+    .site-navbar {
+      background: var(--navbar-bg);
+      border-bottom: 1px solid var(--border);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      z-index: 1030;
+    }
+
+    .navbar-brand {
+      font-size: 1.45rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--primary) !important;
+      gap: 0.6rem;
+    }
+
+    .navbar-brand:hover { color: var(--primary-hover) !important; }
+
+    .navbar-brand img {
+      border-radius: 8px;
+      object-fit: contain;
+      height: 40px;
+    }
+
+    /* Nombre completo en dos líneas */
+    .brand-main {
+      font-weight: 800;
+      font-size: 1.2rem;
+      line-height: 1.2;
+      color: var(--primary);
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.3px;
+      color: var(--text-muted);
+      display: block;
+      line-height: 1.2;
+      opacity: 0.9;
+    }
+
+    .navbar-nav .nav-link {
+      color: var(--text) !important;
+      font-weight: 600;
+      padding: 0.8rem 1rem !important;
+      position: relative;
+    }
+
+    .navbar-nav .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 1rem;
+      right: 1rem;
+      bottom: 0.45rem;
+      height: 2px;
+      background: var(--primary);
+      transform: scaleX(0);
+      transform-origin: center;
+      transition: transform var(--transition);
+      border-radius: 2px;
+    }
+
+    .navbar-nav .nav-link:hover::after,
+    .navbar-nav .nav-link.active::after { transform: scaleX(1); }
+
+    .navbar-toggler {
+      border: 1px solid var(--border-strong);
+      border-radius: 12px;
+      padding: 0.45rem 0.7rem;
+      box-shadow: none !important;
+      background: transparent;
+    }
+
+    .navbar-toggler:focus {
+      box-shadow: 0 0 0 0.25rem rgba(42, 125, 225, 0.12) !important;
+    }
+
+    .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    html[data-bs-theme="light"] .navbar-toggler-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%280, 0, 0, 0.75%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+    }
+
+    /* ===== BOTÓN TEMA ===== */
+    .theme-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      min-width: 110px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.6rem 1rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all var(--transition);
+    }
+
+    .theme-toggle:hover {
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    /* ===== BOTONES ===== */
+    .btn {
+      border-radius: 999px;
+      font-weight: 600;
+      padding: 0.7rem 1.4rem;
+      transition: all var(--transition);
+    }
+
+    .btn-brand {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff !important;
+    }
+
+    .btn-brand:hover {
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
+      color: #fff !important;
+      transform: translateY(-1px);
+    }
+
+    .btn-soft {
+      background: transparent;
+      border: 1px solid var(--border-strong);
+      color: var(--text) !important;
+    }
+
+    .btn-soft:hover {
+      background: var(--surface);
+      border-color: var(--primary);
+      color: var(--primary) !important;
+    }
+
+    .btn-whatsapp {
+      background: #25d366;
+      border-color: #25d366;
+      color: #fff !important;
+    }
+
+    .btn-whatsapp:hover {
+      background: #1ebe5d;
+      border-color: #1ebe5d;
+      color: #fff !important;
+    }
+
+    /* ===== BOTONES FLOTANTES INDEPENDIENTES ===== */
+    .whatsapp-float-btn {
+      position: fixed;
+      bottom: 30px;
+      left: 30px;
+      z-index: 999;
+    }
+
+    .messenger-float-btn {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      z-index: 999;
+    }
+
+    .float-btn-individual {
+      width: 65px;
+      height: 65px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: white;
+      font-size: 32px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+      transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+      position: relative;
+    }
+
+    .float-btn-individual.whatsapp-btn {
+      background: linear-gradient(145deg, #25D366, #128C7E);
+    }
+
+    .float-btn-individual.messenger-btn {
+      background: linear-gradient(145deg, #00B2FF, #006AFF);
+    }
+
+    .float-btn-individual:hover {
+      transform: scale(1.15) rotate(5deg);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+    }
+
+    .whatsapp-float-btn .float-btn-individual::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #25D366;
+      opacity: 0.5;
+      z-index: -1;
+      animation: pulse-whatsapp 2s infinite;
+    }
+
+    @keyframes pulse-whatsapp {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      50% { transform: scale(1.2); opacity: 0; }
+      100% { transform: scale(0.9); opacity: 0; }
+    }
+
+    .messenger-float-btn .float-btn-individual::before {
+      content: '';
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: #006AFF;
+      opacity: 0.5;
+      z-index: -1;
+      animation: pulse-messenger 2s infinite 0.5s;
+    }
+
+    @keyframes pulse-messenger {
+      0% { transform: scale(0.9); opacity: 0.7; }
+      50% { transform: scale(1.2); opacity: 0; }
+      100% { transform: scale(0.9); opacity: 0; }
+    }
+
+    .btn-label {
+      position: absolute;
+      background: var(--surface);
+      color: var(--text);
+      padding: 8px 16px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 500;
+      white-space: nowrap;
+      box-shadow: 0 5px 15px rgba(0, 0, 0, 0.15);
+      opacity: 0;
+      visibility: hidden;
+      transition: all 0.2s ease;
+      pointer-events: none;
+      border: 1px solid var(--border);
+    }
+
+    .whatsapp-float-btn .btn-label {
+      left: 80px;
+    }
+
+    .messenger-float-btn .btn-label {
+      right: 80px;
+    }
+
+    .float-btn-individual:hover .btn-label {
+      opacity: 1;
+      visibility: visible;
+    }
+
+    .whatsapp-float-btn .float-btn-individual:hover .btn-label {
+      left: 90px;
+    }
+
+    .messenger-float-btn .float-btn-individual:hover .btn-label {
+      right: 90px;
+    }
+
+    /* ===== PANEL DE CONTACTO ===== */
+    .contact-panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      padding: 2.5rem;
+    }
+
+    .contact-panel h2 {
+      color: var(--text);
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* ===== FORMULARIO ===== */
+    .form-label {
+      color: var(--text);
+      font-weight: 600;
+      margin-bottom: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      padding: 0.7rem 1rem;
+      font-size: 0.97rem;
+      transition: all var(--transition);
+    }
+
+    .form-control:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 0.2rem rgba(42, 125, 225, 0.15);
+      background: var(--surface);
+      color: var(--text);
+      outline: 0;
+    }
+
+    .form-control::placeholder {
+      color: var(--text-muted);
+      opacity: 0.6;
+    }
+
+    textarea.form-control {
+      min-height: 120px;
+      resize: vertical;
+    }
+
+    /* ===== FOOTER ===== */
+    .site-footer {
+      background: var(--footer-bg);
+      color: var(--footer-text);
+      padding: 2.5rem 0 1.5rem;
+      margin-top: 3rem;
+    }
+
+    .site-footer p {
+      color: var(--footer-text);
+      opacity: 0.8;
+    }
+
+    .footer-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      font-size: 0.9rem;
+    }
+
+    .footer-social {
+      display: flex;
+      gap: 0.8rem;
+    }
+
+    .footer-social a {
+      width: 38px;
+      height: 38px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 1.1rem;
+      transition: all var(--transition);
+    }
+
+    .footer-social a:hover {
+      background: rgba(255, 255, 255, 0.15);
+      color: #fff;
+      transform: translateY(-2px);
+    }
+
+    /* ===== RESPONSIVE ===== */
+    @media (max-width: 991px) {
+      .nav-actions {
+        margin-top: 1rem;
+        width: 100%;
+      }
+      
+      .theme-toggle {
+        width: 100%;
+        justify-content: center;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .contact-panel {
+        padding: 1.8rem;
+      }
+      
+      .contact-panel h2 {
+        font-size: 1.7rem;
+      }
+      
+      .footer-row {
+        flex-direction: column;
+        text-align: center;
+      }
+      
+      .whatsapp-float-btn, .messenger-float-btn {
+        bottom: 20px;
+      }
+      
+      .whatsapp-float-btn { left: 20px; }
+      .messenger-float-btn { right: 20px; }
+      
+      .float-btn-individual {
+        width: 55px;
+        height: 55px;
+        font-size: 28px;
+      }
+      
+      .btn-label {
+        display: none;
+      }
+      
+      .whatsapp-float-btn .float-btn-individual::before,
+      .messenger-float-btn .float-btn-individual::before {
+        animation: none;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .whatsapp-float-btn { left: 15px; bottom: 15px; }
+      .messenger-float-btn { right: 15px; bottom: 15px; }
+      .float-btn-individual {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+      }
+    }
+  </style>
 </head>
 <body>
 
-    <nav class="navbar navbar-expand-lg sticky-top site-navbar">
-        <div class="container">
-            <a class="navbar-brand" href="index.html">GESFINCO</a>
+  <!-- BOTONES FLOTANTES INDEPENDIENTES -->
+  <div class="whatsapp-float-btn">
+    <a href="https://wa.me/56998643970?text=Hola%20Gesfinco%2C%20quiero%20informaci%C3%B3n%20sobre%20contacto."
+       class="float-btn-individual whatsapp-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Contactar por WhatsApp">
+      <i class="bi bi-whatsapp"></i>
+      <span class="btn-label">WhatsApp</span>
+    </a>
+  </div>
 
-            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPrincipal" aria-controls="navbarPrincipal" aria-expanded="false" aria-label="Abrir navegación">
-                <span class="navbar-toggler-icon"></span>
-            </button>
+  <div class="messenger-float-btn">
+    <a href="https://m.me/gesfinco"
+       class="float-btn-individual messenger-btn"
+       target="_blank"
+       rel="noopener noreferrer"
+       aria-label="Contactar por Messenger">
+      <i class="bi bi-messenger"></i>
+      <span class="btn-label">Messenger</span>
+    </a>
+  </div>
+  <!-- FIN BOTONES FLOTANTES -->
 
-            <div class="collapse navbar-collapse" id="navbarPrincipal">
-                <ul class="navbar-nav ms-auto mb-2 mb-lg-0 align-items-lg-center">
-                    <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
-                    <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
-                    <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
-                    <li class="nav-item"><a class="nav-link active" aria-current="page" href="contacto.html">Contacto</a></li>
-                </ul>
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg sticky-top site-navbar">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center gap-2" href="index.html">
+        <img src="assets/logo-gesfinco.jpg" alt="Gesfinco">
+        <div>
+          <div class="brand-main">GESFINCO</div>
+          <small class="brand-sub">GESTIÓN FINANCIERA Y CONTABLE LTDA.</small>
+        </div>
+      </a>
 
-                <div class="nav-actions ms-lg-3">
-                    <button class="theme-toggle" type="button" data-theme-toggle aria-label="Cambiar tema">
-                        <i class="bi bi-moon-stars" data-theme-icon></i>
-                        <span data-theme-label>Oscuro</span>
-                    </button>
-                    <a href="contacto.html" class="btn btn-brand">Solicitar asesoría</a>
-                </div>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarPrincipal">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navbarPrincipal">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="servicios.html">Servicios</a></li>
+          <li class="nav-item"><a class="nav-link" href="nosotros.html">Nosotros</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contacto.html">Contacto</a></li>
+        </ul>
+
+        <div class="nav-actions ms-lg-3">
+          <button class="theme-toggle" type="button" id="themeToggle" aria-label="Cambiar tema">
+            <i class="bi bi-moon-stars" id="themeIcon"></i>
+            <span id="themeLabel">Oscuro</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main>
+    <div class="container py-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          
+          <!-- Panel de contacto -->
+          <div class="contact-panel">
+            <h2>Formulario de contacto</h2>
+
+            <a href="index.html" class="btn btn-soft mb-4">
+              <i class="bi bi-house me-1"></i> Volver al inicio
+            </a>
+
+            <form action="https://api.web3forms.com/submit" method="POST">
+              <!-- Config Web3Forms -->
+              <input type="hidden" name="access_key" value="15135e1e-b634-4033-90b2-9a95c7351a58">
+              <input type="hidden" name="subject" value="Nueva consulta Gesfinco.cl">
+              <input type="hidden" name="from_name" value="Gesfinco Web">
+              <input type="hidden" name="replyto" value="gestioncontable.LG@gmail.com">
+
+              <!-- Honeypot anti-spam -->
+              <input type="checkbox" name="botcheck" style="display:none">
+
+              <div class="mb-3">
+                <label class="form-label">Nombre completo *</label>
+                <input type="text" class="form-control" name="name" required placeholder="Ej: Juan Pérez">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Correo electrónico *</label>
+                <input type="email" class="form-control" name="email" required placeholder="ejemplo@correo.com">
+              </div>
+
+              <div class="mb-3">
+                <label class="form-label">Teléfono</label>
+                <input type="tel" class="form-control" name="phone" placeholder="+56 9 1234 5678">
+              </div>
+
+              <div class="mb-4">
+                <label class="form-label">Mensaje *</label>
+                <textarea class="form-control" name="message" rows="5" required placeholder="Escribe tu consulta aquí..."></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-brand btn-lg w-100">
+                <i class="bi bi-send me-2"></i>Enviar mensaje
+              </button>
+            </form>
+
+            <div class="mt-4 text-center">
+              <p class="text-muted mb-2">¿Prefieres contactarnos directamente?</p>
+              <a href="https://wa.me/56998643970" class="btn btn-whatsapp">
+                <i class="bi bi-whatsapp me-2"></i>WhatsApp +56 9 9864 3970
+              </a>
             </div>
+          </div>
+          
         </div>
-    </nav>
+      </div>
+    </div>
+  </main>
 
-    <header class="page-header">
-        <div class="container">
-            <span class="section-kicker">Contacto</span>
-            <h1>Cuéntanos tu necesidad y te responderemos a la brevedad</h1>
-            <p>Podemos orientar tu consulta y proponerte un servicio acorde al tamaño y realidad de tu operación.</p>
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-row">
+        <p class="mb-0">&copy; <span id="current-year"></span> Gesfinco.cl - Todos los derechos reservados</p>
+        <div class="footer-social">
+          <a href="https://web.facebook.com/gesfinco/" target="_blank" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+          <a href="https://www.instagram.com/gesfinco/" target="_blank" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+          <a href="https://wa.me/56998643970" target="_blank" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
         </div>
-    </header>
+      </div>
+    </div>
+  </footer>
 
-    <section class="section-block">
-        <div class="container">
-            <div class="row g-4">
-                <div class="col-lg-7">
-                    <div class="content-card">
-                        <h2 class="mb-4">Formulario de contacto</h2>
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 
-                        <div id="formMessage"></div>
+  <script>
+    // Actualizar año en footer
+    document.getElementById('current-year').textContent = new Date().getFullYear();
 
-                        <form action="contacto.php" method="POST" class="needs-validation" novalidate>
-                            <div class="row g-3">
-                                <div class="col-md-6">
-                                    <label for="nombre" class="form-label">Nombre</label>
-                                    <input type="text" class="form-control" id="nombre" name="nombre" required>
-                                    <div class="invalid-feedback">Ingresa tu nombre.</div>
-                                </div>
+    // Lógica del tema (unificada con las otras páginas)
+    (function() {
+      const toggle = document.getElementById('themeToggle');
+      const icon   = document.getElementById('themeIcon');
+      const label  = document.getElementById('themeLabel');
+      const root   = document.documentElement;
 
-                                <div class="col-md-6">
-                                    <label for="empresa" class="form-label">Empresa</label>
-                                    <input type="text" class="form-control" id="empresa" name="empresa">
-                                </div>
+      function aplicarTema(tema) {
+        root.setAttribute('data-bs-theme', tema);
+        localStorage.setItem('gesfinco-theme', tema);
+        if (tema === 'dark') {
+          icon.className = 'bi bi-sun';
+          label.textContent = 'Claro';
+        } else {
+          icon.className = 'bi bi-moon-stars';
+          label.textContent = 'Oscuro';
+        }
+      }
 
-                                <div class="col-md-6">
-                                    <label for="email" class="form-label">Correo electrónico</label>
-                                    <input type="email" class="form-control" id="email" name="email" required>
-                                    <div class="invalid-feedback">Ingresa un correo válido.</div>
-                                </div>
+      if (toggle) {
+        const guardado = localStorage.getItem('gesfinco-theme')
+          || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        aplicarTema(guardado);
+        toggle.addEventListener('click', () => {
+          aplicarTema(root.getAttribute('data-bs-theme') === 'dark' ? 'light' : 'dark');
+        });
+      }
+    })();
+  </script>
 
-                                <div class="col-md-6">
-                                    <label for="telefono" class="form-label">Teléfono</label>
-                                    <input type="tel" class="form-control" id="telefono" name="telefono" required>
-                                    <div class="invalid-feedback">Ingresa tu teléfono.</div>
-                                </div>
-
-                                <div class="col-12">
-                                    <label for="servicio" class="form-label">Servicio de interés</label>
-                                    <select class="form-select" id="servicio" name="servicio" required>
-                                        <option value="">Selecciona una opción</option>
-                                        <option value="Contabilidad general">Contabilidad general</option>
-                                        <option value="Asesoría tributaria">Asesoría tributaria</option>
-                                        <option value="Gestión financiera">Gestión financiera</option>
-                                        <option value="Formalización de empresas">Formalización de empresas</option>
-                                        <option value="Asesoría a emprendedores">Asesoría a emprendedores</option>
-                                        <option value="Otro">Otro</option>
-                                    </select>
-                                    <div class="invalid-feedback">Selecciona un servicio.</div>
-                                </div>
-
-                                <div class="col-12">
-                                    <label for="mensaje" class="form-label">Mensaje</label>
-                                    <textarea class="form-control" id="mensaje" name="mensaje" rows="6" required></textarea>
-                                    <div class="invalid-feedback">Escribe tu mensaje.</div>
-                                </div>
-
-                                <div class="col-12">
-                                    <div class="form-check">
-                                        <input class="form-check-input" type="checkbox" id="acepto" required>
-                                        <label class="form-check-label" for="acepto">
-                                            Confirmo que deseo ser contactado para responder esta consulta.
-                                        </label>
-                                        <div class="invalid-feedback">Debes aceptar esta confirmación.</div>
-                                    </div>
-                                </div>
-
-                                <div class="col-12">
-                                    <button type="submit" class="btn btn-brand btn-lg">Enviar consulta</button>
-                                </div>
-                            </div>
-                        </form>
-                    </div>
-                </div>
-
-                <div class="col-lg-5">
-                    <div class="contact-card">
-                        <h2>Datos de contacto</h2>
-
-                        <div class="contact-item">
-                            <i class="bi bi-geo-alt"></i>
-                            <div>
-                                <strong>Ubicación</strong>
-                                <span>Valparaíso, Chile</span>
-                            </div>
-                        </div>
-
-                        <div class="contact-item">
-                            <i class="bi bi-telephone"></i>
-                            <div>
-                                <strong>Teléfono</strong>
-                                <span>+56 9 1234 5678</span>
-                            </div>
-                        </div>
-
-                        <div class="contact-item">
-                            <i class="bi bi-envelope"></i>
-                            <div>
-                                <strong>Correo</strong>
-                                <span>contacto@gesfinco.cl</span>
-                            </div>
-                        </div>
-
-                        <div class="contact-item">
-                            <i class="bi bi-clock"></i>
-                            <div>
-                                <strong>Horario</strong>
-                                <span>Lunes a viernes, 09:00 a 18:00</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="content-card mt-4">
-                        <span class="section-kicker">Atención</span>
-                        <h2>Respuesta profesional y oportuna</h2>
-                        <p class="mb-0">
-                            Revisamos cada consulta con seriedad para orientar el primer paso de forma clara y realista.
-                        </p>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <footer class="site-footer">
-        <div class="container">
-            <div class="footer-row">
-                <p class="mb-0">&copy; <span data-current-year></span> Gesfinco.cl - Todos los derechos reservados.</p>
-                <div class="footer-social">
-                    <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
-                    <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
-                    <a href="#" aria-label="LinkedIn"><i class="bi bi-linkedin"></i></a>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="js/main.js"></script>
 </body>
 </html>
